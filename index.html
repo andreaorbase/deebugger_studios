@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Deebugger Studios: fast photo, video and multimedia editing. Send your files, pay, get your edits in 24 to 48 hours.">
-  <title>Deebugger Studios | Photo and Video Editing</title>
+  <meta name="description" content="Deebugger Studios: two computer science students editing photos and videos and building websites and apps.">
+  <title>Deebugger Studios | Editing, Websites and Apps</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -48,8 +48,8 @@
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#work">Work</a>
-      <a href="#services">Prices</a>
-      <a href="#how">How it works</a>
+      <a href="#services">Services</a>
+      <a href="#team">Team</a>
       <a href="#reviews">Reviews</a>
     </nav>
     <a class="btn btn-sm js-quote" href="#send">Get a quote</a>
@@ -64,9 +64,9 @@
       <span class="orb o-blue" aria-hidden="true"></span>
 
       <div class="hero-copy">
-        <p class="eyebrow">Photo / Video / Multimedia editing</p>
-        <h1>Your photos and videos, edited in <span class="hl">24 to 48 hours.</span></h1>
-        <p class="lede">Send your files, tell us what you want, and get clean, pro edits back fast. No accounts, no long forms.</p>
+        <p class="eyebrow code"><span class="prompt">$</span> deebugger --create --build<span class="caret" aria-hidden="true"></span></p>
+        <h1>We debug your ideas into <span class="hl">pixels and code.</span></h1>
+        <p class="lede">Two computer science students who edit your photos and videos in 24 to 48 hours, and build your websites and apps. No accounts, no long forms.</p>
 
         <div class="cta-row">
           <a class="btn btn-lg js-quote" href="#send">Get a quote in 1 minute</a>
@@ -108,8 +108,8 @@
     <section class="band dark" id="work">
       <div class="section">
         <div class="section-head">
-          <p class="eyebrow">Our work</p>
-          <h2>Before and after</h2>
+          <p class="eyebrow code">// our work</p>
+          <h2>Create: before and after</h2>
           <p class="section-sub">Drag the slider on each one. Real client edits coming soon.</p>
         </div>
         <div class="ba-grid">
@@ -141,6 +141,42 @@
             <figcaption>Video color grade <span>Video</span></figcaption>
           </figure>
         </div>
+
+        <!-- Build projects. Add class projects and personal apps here. -->
+        <div class="subhead">
+          <h3>Build: websites and apps</h3>
+          <p class="section-sub">Our first client was ourselves.</p>
+        </div>
+        <div class="projects">
+          <article class="project featured-project">
+            <div class="project-shot" aria-hidden="true">
+              <div class="browser"><span></span><span></span><span></span><em>deebugger_studios</em></div>
+              <div class="mini-site"><i class="mini-duck"><svg><use href="#duck"/></svg></i><b></b><b></b><b class="short"></b><u></u></div>
+            </div>
+            <div class="project-info">
+              <p class="tag">Website</p>
+              <h4>This website</h4>
+              <p>Designed and coded by us from scratch: HTML, CSS and JavaScript, hosted on GitHub Pages.</p>
+              <a class="text-link" href="https://github.com/andreaorbase/deebugger_studios" target="_blank" rel="noopener">View the code on GitHub</a>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project-shot ps-app" aria-hidden="true"><div class="phone"><b></b><b></b><b class="short"></b></div></div>
+            <div class="project-info">
+              <p class="tag">App</p>
+              <h4>Class project</h4>
+              <p>Placeholder for a school or personal app. Add a screenshot and a short description.</p>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project-shot ps-web" aria-hidden="true"><div class="browser"><span></span><span></span><span></span></div><div class="mini-site"><b></b><b class="short"></b><u></u></div></div>
+            <div class="project-info">
+              <p class="tag">Website</p>
+              <h4>Your project next</h4>
+              <p>Now booking our first client websites. <a class="text-link" href="#send">Tell us your idea</a></p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -149,10 +185,11 @@
     <section class="band" id="services">
       <div class="section">
         <div class="section-head">
-          <p class="eyebrow">Services and prices</p>
-          <h2>Simple starting prices</h2>
+          <p class="eyebrow code">// services and prices</p>
+          <h2>Create and build</h2>
           <p class="section-sub">Final price depends on how much you send. You always get a quote before you pay.</p>
         </div>
+        <div class="group-head"><span class="group-pill create">Create</span><p>Photo, video and multimedia editing</p></div>
         <div class="services">
           <article class="service" id="photo-editing">
             <div class="icon3d i-photo" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -192,6 +229,63 @@
             <button class="copy-link" type="button" data-hash="multimedia-editing">Copy link</button>
           </article>
         </div>
+
+        <div class="group-head"><span class="group-pill build">Build</span><p>Websites and apps</p><span class="booking">Now booking</span></div>
+        <div class="services">
+          <article class="service" id="landing-page">
+            <div class="icon3d i-web" aria-hidden="true"><span></span><span></span><span></span></div>
+            <h3>Landing page</h3>
+            <p class="price"><span>from</span> $80</p>
+            <ul>
+              <li>One page, mobile friendly</li>
+              <li>Contact form or booking link</li>
+              <li>Live on your own link</li>
+            </ul>
+            <a class="btn btn-block js-service" data-service="Landing page" href="#send">Get a landing page quote</a>
+            <button class="copy-link" type="button" data-hash="landing-page">Copy link</button>
+          </article>
+          <article class="service" id="business-website">
+            <div class="icon3d i-site" aria-hidden="true"><span></span><span></span><span></span></div>
+            <h3>Small business website</h3>
+            <p class="price"><span>from</span> $200</p>
+            <ul>
+              <li>Up to 5 pages</li>
+              <li>Menu, products or portfolio</li>
+              <li>Basic SEO and analytics</li>
+            </ul>
+            <a class="btn btn-block js-service" data-service="Small business website" href="#send">Get a website quote</a>
+            <button class="copy-link" type="button" data-hash="business-website">Copy link</button>
+          </article>
+          <article class="service" id="web-apps">
+            <div class="icon3d i-app" aria-hidden="true"><span></span><span></span><span></span></div>
+            <h3>Web and mobile apps</h3>
+            <p class="price"><span>from</span> $500</p>
+            <ul>
+              <li>Booking, ordering or inventory tools</li>
+              <li>Logins and a database</li>
+              <li>Built to grow with you</li>
+            </ul>
+            <a class="btn btn-block js-service" data-service="Web or mobile app" href="#send">Get an app quote</a>
+            <button class="copy-link" type="button" data-hash="web-apps">Copy link</button>
+          </article>
+        </div>
+
+        <article class="bundle" id="launch-kit">
+          <div class="bundle-art" aria-hidden="true">
+            <span class="ba1"></span><span class="ba2"></span><span class="ba3"></span>
+            <svg class="bundle-duck"><use href="#duck"/></svg>
+          </div>
+          <div class="bundle-body">
+            <p class="badge-inline">Bundle</p>
+            <h3>Launch kit</h3>
+            <p>Everything a new brand needs to go live: a landing page, a cleaned-up logo, 10 edited product photos and one promo video.</p>
+          </div>
+          <div class="bundle-cta">
+            <p class="price"><span>from</span> $250</p>
+            <a class="btn js-service" data-service="Launch kit bundle" href="#send">Get the launch kit</a>
+            <button class="copy-link" type="button" data-hash="launch-kit">Copy link</button>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -199,14 +293,14 @@
     <section class="band dark" id="how">
       <div class="section">
         <div class="section-head">
-          <p class="eyebrow">How it works</p>
+          <p class="eyebrow code">// how it works</p>
           <h2>Three steps, that's it</h2>
         </div>
         <ol class="steps">
           <li class="step">
             <span class="step-ball b1" aria-hidden="true">1</span>
-            <h3>Send your files</h3>
-            <p>Upload them below or share a Drive link. Tell us what you want done.</p>
+            <h3>Send files or your idea</h3>
+            <p>Upload files or a Drive link, or describe the website or app you want.</p>
           </li>
           <li class="step">
             <span class="step-ball b2" aria-hidden="true">2</span>
@@ -215,10 +309,43 @@
           </li>
           <li class="step">
             <span class="step-ball b3" aria-hidden="true">3</span>
-            <h3>Get your edits</h3>
-            <p>Your edits arrive in 24 to 48 hours, with free small revisions.</p>
+            <h3>Get your result</h3>
+            <p>Edits in 24 to 48 hours. Websites and apps on a timeline we agree on up front.</p>
           </li>
         </ol>
+
+        <div class="stack">
+          <p class="stack-title code">// tools we use</p>
+          <ul class="stack-list">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Python</li><li>Firebase</li><li>Git</li>
+            <li>Figma</li><li>Photoshop</li><li>Lightroom</li><li>Premiere Pro</li><li>CapCut</li><li>Canva</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meet the team. Replace names, photos and bios. -->
+    <section class="band dark team-band" id="team">
+      <div class="section team">
+        <div class="team-story">
+          <p class="eyebrow code">// meet the team</p>
+          <h2>Two CS students and a rubber duck</h2>
+          <p class="section-sub">In programming, <strong>rubber duck debugging</strong> means explaining your code, line by line, to a rubber duck until the bug shows itself. We work the same way with clients: we listen, talk it through, and fix what is not working, whether it is a photo, a video or a website.</p>
+        </div>
+        <div class="members">
+          <article class="member">
+            <div class="avatar3d a1" aria-hidden="true"><svg><use href="#duck"/></svg></div>
+            <h3>Co-founder name</h3>
+            <p class="role code">Developer / Video editor</p>
+            <p>Computer science student. Short bio goes here: what you like to build and edit.</p>
+          </article>
+          <article class="member">
+            <div class="avatar3d a2" aria-hidden="true"><svg><use href="#duck"/></svg></div>
+            <h3>Co-founder name</h3>
+            <p class="role code">Designer / Photo editor</p>
+            <p>Computer science student. Short bio goes here: what you like to build and edit.</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -226,7 +353,7 @@
     <section class="band" id="reviews">
       <div class="section">
         <div class="section-head">
-          <p class="eyebrow">Reviews</p>
+          <p class="eyebrow code">// reviews</p>
           <h2>50+ happy clients</h2>
         </div>
         <div class="reviews">
@@ -262,9 +389,9 @@
     <section class="band band-cream" id="send">
       <div class="section send">
         <div class="send-copy">
-          <p class="eyebrow">Send your files</p>
+          <p class="eyebrow code">// send your files or idea</p>
           <h2>Get a quote</h2>
-          <p class="section-sub">Three fields, no account. We reply with a price, usually within a few hours.</p>
+          <p class="section-sub">A few fields, no account. Send files to edit or describe your website or app idea. We reply with a price, usually within a few hours.</p>
           <div class="dm-box">
             <p>Prefer to DM?</p>
             <div class="dm-buttons">
@@ -287,11 +414,15 @@
               <option>Photo editing</option>
               <option>Video editing</option>
               <option>Multimedia editing</option>
+              <option>Landing page</option>
+              <option>Small business website</option>
+              <option>Web or mobile app</option>
+              <option>Launch kit bundle</option>
               <option>Not sure yet</option>
             </select>
           </label>
           <div class="field">
-            <span>Your files</span>
+            <span>Your files <small>(optional for websites and apps)</small></span>
             <label class="drop" id="drop">
               <input type="file" name="files" id="file-input" multiple>
               <strong>Drop files here</strong> or click to upload
@@ -301,7 +432,7 @@
           </div>
           <label class="field">
             <span>What do you want done?</span>
-            <textarea name="details" rows="4" required placeholder="Example: color correct 20 photos and remove the background on 5"></textarea>
+            <textarea name="details" rows="4" required placeholder="Example: color correct 20 photos, or a one-page website for my cafe with a menu and map"></textarea>
           </label>
           <button class="btn btn-lg btn-block" type="submit">Send for a quote</button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
@@ -320,6 +451,9 @@
         <a href="#photo-editing">Photo editing</a>
         <a href="#video-editing">Video editing</a>
         <a href="#multimedia-editing">Multimedia editing</a>
+        <a href="#landing-page">Websites</a>
+        <a href="#web-apps">Apps</a>
+        <a href="https://github.com/andreaorbase/deebugger_studios" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <p>&copy; <span id="year">2026</span> Deebugger Studios</p>
     </div>

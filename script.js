@@ -63,7 +63,11 @@
   var HASH_TO_SERVICE = {
     "photo-editing": "Photo editing",
     "video-editing": "Video editing",
-    "multimedia-editing": "Multimedia editing"
+    "multimedia-editing": "Multimedia editing",
+    "landing-page": "Landing page",
+    "business-website": "Small business website",
+    "web-apps": "Web or mobile app",
+    "launch-kit": "Launch kit bundle"
   };
   function applyHash() {
     var h = location.hash.replace("#", "");
@@ -153,6 +157,7 @@
   // ---------------------------------------------------------------
   var QUICK = [
     { label: "How much does it cost?", key: "price" },
+    { label: "Do you build websites and apps?", key: "build" },
     { label: "How long does it take?", key: "time" },
     { label: "How do I send my files?", key: "files" },
     { label: "How do I pay?", key: "payment" },
@@ -161,9 +166,10 @@
 
   var REPLIES = {
     greeting: "Hi! How can we help you? Pick a question below or type your own.",
-    services: "We do photo editing, video editing and multimedia editing (montages, slideshows, social content packs).",
-    price: "Starting prices:\n- Photo editing from $3 per photo\n- Video editing from $15 per video\n- Multimedia from $10 per project\nSend your files with the form below for an exact quote.",
-    time: "Most orders are done in 24 to 48 hours. Bigger video projects can take a little longer, and we tell you up front.",
+    services: "Two kinds of work:\n- Create: photo, video and multimedia editing\n- Build: landing pages, small business websites, and web or mobile apps",
+    build: "Yes! We're computer science students, and we build landing pages (from $80), small business websites (from $200) and web or mobile apps (from $500). Describe your idea in the form below for a quote.",
+    price: "Starting prices:\n- Photo editing from $3 per photo\n- Video editing from $15 per video\n- Multimedia from $10 per project\n- Landing page from $80\n- Business website from $200\n- Apps from $500\nSend your files with the form below for an exact quote.",
+    time: "Photo and video edits are usually done in 24 to 48 hours. Websites and apps get a timeline we agree on before we start.",
     files: "Use the Send your files form on this page. Upload files or paste a Google Drive or Dropbox link.",
     payment: "We accept PayPal, GCash and bank transfer. You get a quote first, then pay to start.",
     revisions: "Small revisions are free. Just tell us what to change.",
@@ -173,6 +179,7 @@
   };
 
   var RULES = [
+    { key: "build", words: ["website", "web site", "app", "landing", "code", "program", "develop", "build", "site"] },
     { key: "price", words: ["price", "cost", "how much", "magkano", "pila", "rate", "quote", "budget"] },
     { key: "time", words: ["how long", "time", "days", "deadline", "rush", "kailan", "when", "fast"] },
     { key: "files", words: ["send", "file", "upload", "drive", "dropbox", "link"] },
