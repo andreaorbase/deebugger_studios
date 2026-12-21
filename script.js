@@ -2,49 +2,182 @@
   "use strict";
 
   // ---------------------------------------------------------------
-  // Chat: canned replies for now.
-  // To add AI price quotation later, replace getReply() with a call
-  // to your quote endpoint. It already returns a Promise, so the rest
-  // of the chat (typing indicator, rendering) keeps working as is.
+  // Settings: fill these in when the real accounts are ready.
+  // Leave a value empty ("") to keep the placeholder behaviour.
   // ---------------------------------------------------------------
+  var CONFIG = {
+    messenger: "",    // e.g. "https://m.me/yourpage"
+    whatsapp: "",     // e.g. "https://wa.me/639XXXXXXXXX"
+    reddit: "",       // e.g. "https://www.reddit.com/message/compose/?to=yourusername"
+    quoteUrl: "",     // main "Get a quote" button. Empty = scroll to the form. Could be the Messenger link.
+    formEndpoint: ""  // e.g. a Formspree or Getform URL that accepts file uploads
+  };
 
+  var toastEl = document.getElementById("toast");
+  var toastTimer;
+  function toast(text) {
+    toastEl.textContent = text;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2600);
+  }
+
+  // ---------------------------------------------------------------
+  // Quote button and DM links
+  // ---------------------------------------------------------------
+  if (CONFIG.quoteUrl) {
+    document.querySelectorAll(".js-quote").forEach(function (a) {
+      a.href = CONFIG.quoteUrl;
+      a.target = "_blank";
+      a.rel = "noopener";
+    });
+  }
+  var DM_NAMES = { messenger: "Messenger", whatsapp: "WhatsApp", reddit: "Reddit" };
+  document.querySelectorAll(".js-dm").forEach(function (a) {
+    var url = CONFIG[a.getAttribute("data-dm")];
+    if (url) {
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener";
+    } else {
+      a.addEventListener("click", function () {
+        toast(DM_NAMES[a.getAttribute("data-dm")] + " link coming soon. Use the quick form for now.");
+      });
+    }
+  });
+
+  // ---------------------------------------------------------------
+  // Before / after sliders
+  // ---------------------------------------------------------------
+  document.querySelectorAll(".ba").forEach(function (fig) {
+    var range = fig.querySelector(".ba-range");
+    function set() { fig.style.setProperty("--pos", range.value + "%"); }
+    range.addEventListener("input", set);
+    set();
+  });
+
+  // ---------------------------------------------------------------
+  // Services: per-service links, quote buttons, copy link
+  // ---------------------------------------------------------------
+  var select = document.getElementById("service-select");
+  var HASH_TO_SERVICE = {
+    "photo-editing": "Photo editing",
+    "video-editing": "Video editing",
+    "multimedia-editing": "Multimedia editing"
+  };
+  function applyHash() {
+    var h = location.hash.replace("#", "");
+    if (HASH_TO_SERVICE[h]) select.value = HASH_TO_SERVICE[h];
+  }
+  window.addEventListener("hashchange", applyHash);
+  applyHash();
+
+  document.querySelectorAll(".js-service").forEach(function (a) {
+    a.addEventListener("click", function () { select.value = a.getAttribute("data-service"); });
+  });
+
+  document.querySelectorAll(".copy-link").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var url = location.origin + location.pathname + "#" + btn.getAttribute("data-hash");
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(url).then(function () { toast("Link copied"); }, function () { toast(url); });
+      } else {
+        toast(url);
+      }
+    });
+  });
+
+  // ---------------------------------------------------------------
+  // Drop form
+  // ---------------------------------------------------------------
+  var form = document.getElementById("drop-form");
+  var status = document.getElementById("form-status");
+  var drop = document.getElementById("drop");
+  var fileInput = document.getElementById("file-input");
+  var fileNames = document.getElementById("file-names");
+
+  function showFiles() {
+    var n = fileInput.files.length;
+    fileNames.textContent = n === 0 ? "Photos or short clips"
+      : n === 1 ? fileInput.files[0].name
+      : n + " files selected";
+  }
+  fileInput.addEventListener("change", showFiles);
+  ["dragenter", "dragover"].forEach(function (ev) {
+    drop.addEventListener(ev, function () { drop.classList.add("is-over"); });
+  });
+  ["dragleave", "drop"].forEach(function (ev) {
+    drop.addEventListener(ev, function () { drop.classList.remove("is-over"); });
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = form.elements.email;
+    var details = form.elements.details;
+    var bad = false;
+    [email, details].forEach(function (el) {
+      var ok = el.value.trim() !== "" && el.checkValidity();
+      el.classList.toggle("is-invalid", !ok);
+      if (!ok) bad = true;
+    });
+    status.className = "form-status";
+    if (bad) {
+      status.textContent = "Please add your email and what you want done.";
+      status.classList.add("err");
+      return;
+    }
+    if (!CONFIG.formEndpoint) {
+      status.textContent = "Thanks! Online sending is not switched on yet, so please DM us your files for now.";
+      status.classList.add("err");
+      return;
+    }
+    status.textContent = "Sending...";
+    fetch(CONFIG.formEndpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        form.reset();
+        showFiles();
+        status.textContent = "Got it! We will email you a quote soon.";
+        status.classList.add("ok");
+      })
+      .catch(function () {
+        status.textContent = "Something went wrong. Please try again or DM us.";
+        status.classList.add("err");
+      });
+  });
+
+  // ---------------------------------------------------------------
+  // Chat (secondary). Canned replies for now.
+  // To add AI price quotation later, replace getReply() with a call
+  // to your quote endpoint. It already returns a Promise.
+  // ---------------------------------------------------------------
   var QUICK = [
-    { label: "What services do you offer?", key: "services" },
     { label: "How much does it cost?", key: "price" },
     { label: "How long does it take?", key: "time" },
     { label: "How do I send my files?", key: "files" },
+    { label: "How do I pay?", key: "payment" },
     { label: "Talk to a person", key: "human" }
   ];
 
   var REPLIES = {
-    greeting:
-      "Hi! Welcome to Deebugger Studios. How can we help you today? Pick a question below or type your own.",
-    services:
-      "We do three kinds of work:\n- Photo editing: retouch, color grading, background removal\n- Video editing: event reels, short-form content, captions\n- Multimedia editing: montages, slideshows, social content packs",
-    price:
-      "Pricing depends on the size of the project, like the number of photos or the length of the video. Tell us what you have and we will send a quote. Instant price quotes are coming soon.",
-    time:
-      "Most photo sets are done in 1 to 3 days. Videos usually take 3 to 7 days depending on length. Rush jobs are possible, just ask.",
-    files:
-      "You can share your files through Google Drive, Dropbox or any download link. Send us the link and a short note on what you want done.",
-    payment:
-      "We accept GCash, bank transfer and PayPal. A down payment starts the project and the balance is due on delivery.",
-    revisions:
-      "Every project includes revisions so you get exactly what you want. Just tell us what to change.",
-    human:
-      "Sure. Leave your name and how to reach you (email or Facebook) and one of us will message you directly.",
-    thanks: "You're welcome! Anything else we can help with?",
-    fallback:
-      "Thanks for your message. One of us will get back to you soon. In the meantime, you can pick one of the quick questions below."
+    greeting: "Hi! How can we help you? Pick a question below or type your own.",
+    services: "We do photo editing, video editing and multimedia editing (montages, slideshows, social content packs).",
+    price: "Starting prices:\n- Photo editing from $3 per photo\n- Video editing from $15 per video\n- Multimedia from $10 per project\nSend your files with the form below for an exact quote.",
+    time: "Most orders are done in 24 to 48 hours. Bigger video projects can take a little longer, and we tell you up front.",
+    files: "Use the Send your files form on this page. Upload files or paste a Google Drive or Dropbox link.",
+    payment: "We accept PayPal, GCash and bank transfer. You get a quote first, then pay to start.",
+    revisions: "Small revisions are free. Just tell us what to change.",
+    human: "Sure. Leave your email in the form below, or DM us on Messenger, WhatsApp or Reddit, and one of us will reply directly.",
+    thanks: "You're welcome! Anything else?",
+    fallback: "Thanks for your message. For an exact quote, send your files with the form below and we will reply soon."
   };
 
-  // Keyword rules for typed messages. First match wins.
   var RULES = [
     { key: "price", words: ["price", "cost", "how much", "magkano", "pila", "rate", "quote", "budget"] },
-    { key: "time", words: ["how long", "time", "days", "deadline", "rush", "kailan", "san-o", "when"] },
+    { key: "time", words: ["how long", "time", "days", "deadline", "rush", "kailan", "when", "fast"] },
     { key: "files", words: ["send", "file", "upload", "drive", "dropbox", "link"] },
     { key: "payment", words: ["pay", "gcash", "bank", "paypal", "bayad"] },
-    { key: "revisions", words: ["revision", "revise", "change", "edit again", "redo"] },
+    { key: "revisions", words: ["revision", "revise", "change", "redo"] },
     { key: "services", words: ["service", "offer", "photo", "video", "multimedia", "edit", "reel", "montage"] },
     { key: "human", words: ["person", "human", "agent", "contact", "call", "talk"] },
     { key: "thanks", words: ["thank", "salamat", "ty"] },
@@ -71,12 +204,16 @@
     });
   }
 
+  var chat = document.getElementById("chat");
+  var toggle = document.getElementById("chat-toggle");
+  var closeBtn = document.getElementById("chat-close");
   var log = document.getElementById("chat-log");
   var quick = document.getElementById("chat-quick");
-  var form = document.getElementById("chat-form");
+  var chatForm = document.getElementById("chat-form");
   var input = document.getElementById("chat-input");
   var history = [];
   var busy = false;
+  var started = false;
 
   function addMessage(text, who) {
     var el = document.createElement("div");
@@ -85,7 +222,6 @@
     log.appendChild(el);
     log.scrollTop = log.scrollHeight;
     history.push({ role: who, text: text });
-    return el;
   }
 
   function ask(text, key) {
@@ -104,6 +240,19 @@
     });
   }
 
+  function setOpen(open) {
+    chat.hidden = !open;
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open && !started) {
+      started = true;
+      addMessage(REPLIES.greeting, "bot");
+    }
+    if (open) input.focus();
+  }
+  toggle.addEventListener("click", function () { setOpen(chat.hidden); });
+  closeBtn.addEventListener("click", function () { setOpen(false); toggle.focus(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !chat.hidden) setOpen(false); });
+
   QUICK.forEach(function (q) {
     var b = document.createElement("button");
     b.type = "button";
@@ -113,33 +262,12 @@
     quick.appendChild(b);
   });
 
-  form.addEventListener("submit", function (e) {
+  chatForm.addEventListener("submit", function (e) {
     e.preventDefault();
     var text = input.value.trim();
     if (!text) return;
     input.value = "";
     ask(text);
-  });
-
-  addMessage(REPLIES.greeting, "bot");
-
-  // ---------------------------------------------------------------
-  // Portfolio filter
-  // ---------------------------------------------------------------
-  var filters = document.querySelectorAll(".filter");
-  var works = document.querySelectorAll(".work");
-  filters.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var f = btn.getAttribute("data-filter");
-      filters.forEach(function (b) {
-        var on = b === btn;
-        b.classList.toggle("is-active", on);
-        b.setAttribute("aria-selected", on ? "true" : "false");
-      });
-      works.forEach(function (w) {
-        w.classList.toggle("is-hidden", f !== "all" && w.getAttribute("data-type") !== f);
-      });
-    });
   });
 
   document.getElementById("year").textContent = new Date().getFullYear();
