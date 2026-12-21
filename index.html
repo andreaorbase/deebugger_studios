@@ -4,9 +4,184 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
+  <meta name="description" content="Deebugger Studios: photo, video and multimedia editing.">
   <title>Deebugger Studios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Deebugger Studios home">
+      <span class="brand-mark">DE<br>BU</span>
+      <span class="brand-name">Deebugger Studios</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero: the first thing visitors see is the help chat -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Photo / Video / Multimedia editing</p>
+        <h1>How can we<br>help you?</h1>
+        <p class="lede">Tell us what you need edited, or pick one of the quick options. We reply with the details and get your project started.</p>
+      </div>
+
+      <div class="chat" id="chat" aria-label="Help chat">
+        <div class="chat-head">
+          <span class="dot" aria-hidden="true"></span>
+          <div>
+            <p class="chat-title">Deebugger Studios</p>
+            <p class="chat-sub">Usually replies within a day</p>
+          </div>
+        </div>
+        <div class="chat-log" id="chat-log" role="log" aria-live="polite"></div>
+        <div class="chat-quick" id="chat-quick" aria-label="Quick questions"></div>
+        <form class="chat-form" id="chat-form" autocomplete="off">
+          <label for="chat-input" class="sr-only">Type a message</label>
+          <input id="chat-input" type="text" placeholder="Type your message..." maxlength="500">
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services">
+      <div class="section-head">
+        <p class="eyebrow">01</p>
+        <h2>Services</h2>
+      </div>
+      <div class="services">
+        <article class="service">
+          <p class="service-num">01</p>
+          <h3>Photo Editing</h3>
+          <p>Retouching, color grading, background removal, product photos and portraits, ready for print or social.</p>
+          <ul>
+            <li>Retouch and skin cleanup</li>
+            <li>Color correction and grading</li>
+            <li>Background removal and compositing</li>
+          </ul>
+        </article>
+        <article class="service">
+          <p class="service-num">02</p>
+          <h3>Video Editing</h3>
+          <p>Cuts, transitions, color, sound and captions for events, reels, vlogs and ads.</p>
+          <ul>
+            <li>Event and highlight reels</li>
+            <li>Short-form reels and TikToks</li>
+            <li>Captions, audio cleanup and music</li>
+          </ul>
+        </article>
+        <article class="service">
+          <p class="service-num">03</p>
+          <h3>Multimedia Editing</h3>
+          <p>Mixed projects that bring photos, video, graphics and text together into one finished piece.</p>
+          <ul>
+            <li>Slideshows and photo-video montages</li>
+            <li>Social media content packs</li>
+            <li>Simple motion graphics and titles</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section class="section" id="portfolio">
+      <div class="section-head">
+        <p class="eyebrow">02</p>
+        <h2>Portfolio</h2>
+      </div>
+      <div class="filters" role="tablist" aria-label="Filter portfolio">
+        <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="filter" data-filter="photo" role="tab" aria-selected="false">Photo</button>
+        <button class="filter" data-filter="video" role="tab" aria-selected="false">Video</button>
+        <button class="filter" data-filter="multimedia" role="tab" aria-selected="false">Multimedia</button>
+      </div>
+      <!-- Replace each .work-media placeholder with an <img> or <video> when real samples are ready -->
+      <div class="works" id="works">
+        <article class="work" data-type="photo">
+          <div class="work-media m1"></div>
+          <div class="work-info"><h3>Portrait Retouch</h3><p>Photo editing</p></div>
+        </article>
+        <article class="work wide" data-type="video">
+          <div class="work-media m2"><span class="play" aria-hidden="true"></span></div>
+          <div class="work-info"><h3>Wedding Highlight Reel</h3><p>Video editing</p></div>
+        </article>
+        <article class="work" data-type="multimedia">
+          <div class="work-media m3"></div>
+          <div class="work-info"><h3>Birthday Photo Montage</h3><p>Multimedia editing</p></div>
+        </article>
+        <article class="work" data-type="photo">
+          <div class="work-media m4"></div>
+          <div class="work-info"><h3>Product Photo Set</h3><p>Photo editing</p></div>
+        </article>
+        <article class="work" data-type="video">
+          <div class="work-media m5"><span class="play" aria-hidden="true"></span></div>
+          <div class="work-info"><h3>Short-form Reel</h3><p>Video editing</p></div>
+        </article>
+        <article class="work wide" data-type="multimedia">
+          <div class="work-media m6"></div>
+          <div class="work-info"><h3>Social Media Content Pack</h3><p>Multimedia editing</p></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Reviews: sample placeholders, swap for real client reviews -->
+    <section class="section" id="reviews">
+      <div class="section-head">
+        <p class="eyebrow">03</p>
+        <h2>Client Reviews</h2>
+      </div>
+      <div class="reviews">
+        <figure class="review">
+          <p class="stars" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+          <blockquote>Fast turnaround and the colors on my photos look so much better. Will definitely send more.</blockquote>
+          <figcaption><span class="who">Sample Client</span><span class="what">Photo editing</span></figcaption>
+        </figure>
+        <figure class="review">
+          <p class="stars" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+          <blockquote>They turned hours of raw wedding footage into a short video our whole family keeps rewatching.</blockquote>
+          <figcaption><span class="who">Sample Client</span><span class="what">Video editing</span></figcaption>
+        </figure>
+        <figure class="review">
+          <p class="stars" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+          <blockquote>Easy to talk to, quick revisions, and the final slideshow was exactly what we pictured.</blockquote>
+          <figcaption><span class="who">Sample Client</span><span class="what">Multimedia editing</span></figcaption>
+        </figure>
+      </div>
+      <p class="note">Proof of payments and more reviews available on request.</p>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact">
+      <div class="section-head">
+        <p class="eyebrow">04</p>
+        <h2>Contact</h2>
+      </div>
+      <div class="contact-grid">
+        <p class="contact-copy">Have a project in mind? Send us a message through the chat above or reach us directly. We will get back to you with a quote and timeline.</p>
+        <dl class="contact-list">
+          <dt>Email</dt><dd>Coming soon</dd>
+          <dt>Facebook</dt><dd>Deebugger Studios</dd>
+          <dt>Hours</dt><dd>Mon to Sat, 9am to 9pm</dd>
+        </dl>
+      </div>
+      <a class="btn" href="#top">Start a chat</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Deebugger Studios</p>
+    <p>Photo / Video / Multimedia editing</p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
