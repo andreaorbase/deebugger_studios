@@ -12,9 +12,38 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Rubber duck mark (soft 3D via gradients), reused with <use href="#duck"> -->
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="g-body" cx="38%" cy="30%" r="75%">
+        <stop offset="0" stop-color="#fff7c2"/>
+        <stop offset=".45" stop-color="#ffd43b"/>
+        <stop offset="1" stop-color="#e89a00"/>
+      </radialGradient>
+      <radialGradient id="g-wing" cx="35%" cy="25%" r="80%">
+        <stop offset="0" stop-color="#ffe680"/>
+        <stop offset="1" stop-color="#f0a800"/>
+      </radialGradient>
+      <radialGradient id="g-beak" cx="35%" cy="30%" r="80%">
+        <stop offset="0" stop-color="#ffc59a"/>
+        <stop offset=".5" stop-color="#ff8a3d"/>
+        <stop offset="1" stop-color="#d9560c"/>
+      </radialGradient>
+      <symbol id="duck" viewBox="0 0 200 180">
+        <path d="M22 96 C10 70 26 62 44 84 C60 74 100 76 130 92 C170 100 178 140 150 160 C120 178 60 176 38 156 C20 142 18 118 22 96 Z" fill="url(#g-body)"/>
+        <circle cx="128" cy="62" r="40" fill="url(#g-body)"/>
+        <path d="M156 66 C176 58 196 62 194 74 C192 86 170 88 154 82 Z" fill="url(#g-beak)"/>
+        <ellipse cx="88" cy="124" rx="36" ry="21" transform="rotate(-14 88 124)" fill="url(#g-wing)"/>
+        <circle cx="140" cy="52" r="7" fill="#1a1a1a"/>
+        <circle cx="142.5" cy="49.5" r="2.4" fill="#fff"/>
+        <ellipse cx="112" cy="40" rx="12" ry="7" transform="rotate(-30 112 40)" fill="#fff" opacity=".45"/>
+      </symbol>
+    </defs>
+  </svg>
+
   <header class="site-header">
     <a class="brand" href="#top" aria-label="Deebugger Studios home">
-      <span class="brand-mark">DE<br>BU</span>
+      <svg class="brand-duck" aria-hidden="true"><use href="#duck"/></svg>
       <span class="brand-name">Deebugger Studios</span>
     </a>
     <nav class="nav" aria-label="Main">
@@ -27,8 +56,16 @@
 
   <main id="top">
     <!-- Hero: the first thing visitors see is the help chat -->
+    <div class="band dark hero-band">
     <section class="hero">
+      <div class="orb o1" aria-hidden="true"></div>
+      <div class="orb o2" aria-hidden="true"></div>
+      <div class="orb o3" aria-hidden="true"></div>
       <div class="hero-copy">
+        <div class="hero-duck" aria-hidden="true">
+          <svg><use href="#duck"/></svg>
+          <span class="duck-shadow"></span>
+        </div>
         <p class="eyebrow">Photo / Video / Multimedia editing</p>
         <h1>How can we<br>help you?</h1>
         <p class="lede">Tell us what you need edited, or pick one of the quick options. We reply with the details and get your project started.</p>
@@ -51,8 +88,10 @@
         </form>
       </div>
     </section>
+    </div>
 
     <!-- Services -->
+    <div class="band light">
     <section class="section" id="services">
       <div class="section-head">
         <p class="eyebrow">01</p>
@@ -60,6 +99,7 @@
       </div>
       <div class="services">
         <article class="service">
+          <div class="icon3d i-photo" aria-hidden="true"><span></span><span></span><span></span></div>
           <p class="service-num">01</p>
           <h3>Photo Editing</h3>
           <p>Retouching, color grading, background removal, product photos and portraits, ready for print or social.</p>
@@ -70,6 +110,7 @@
           </ul>
         </article>
         <article class="service">
+          <div class="icon3d i-video" aria-hidden="true"><span></span><span></span><span></span></div>
           <p class="service-num">02</p>
           <h3>Video Editing</h3>
           <p>Cuts, transitions, color, sound and captions for events, reels, vlogs and ads.</p>
@@ -80,6 +121,7 @@
           </ul>
         </article>
         <article class="service">
+          <div class="icon3d i-multi" aria-hidden="true"><span></span><span></span><span></span></div>
           <p class="service-num">03</p>
           <h3>Multimedia Editing</h3>
           <p>Mixed projects that bring photos, video, graphics and text together into one finished piece.</p>
@@ -91,8 +133,10 @@
         </article>
       </div>
     </section>
+    </div>
 
     <!-- Portfolio -->
+    <div class="band dark">
     <section class="section" id="portfolio">
       <div class="section-head">
         <p class="eyebrow">02</p>
@@ -132,8 +176,10 @@
         </article>
       </div>
     </section>
+    </div>
 
     <!-- Reviews: sample placeholders, swap for real client reviews -->
+    <div class="band light">
     <section class="section" id="reviews">
       <div class="section-head">
         <p class="eyebrow">03</p>
@@ -158,8 +204,10 @@
       </div>
       <p class="note">Proof of payments and more reviews available on request.</p>
     </section>
+    </div>
 
     <!-- Contact -->
+    <div class="band dark">
     <section class="section contact" id="contact">
       <div class="section-head">
         <p class="eyebrow">04</p>
@@ -175,6 +223,7 @@
       </div>
       <a class="btn" href="#top">Start a chat</a>
     </section>
+    </div>
   </main>
 
   <footer class="site-footer">
