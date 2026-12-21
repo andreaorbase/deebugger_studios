@@ -307,6 +307,23 @@ h2 {
 .btn:hover { background: transparent; color: var(--duck); }
 .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
+/* White chat box */
+.chat {
+  background: #fff; color: var(--ink); border-color: transparent; color-scheme: light;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255,255,255,.06);
+}
+.chat-head, .chat-form { border-color: #ece8e0; }
+.chat-sub { color: #7a756d; }
+.chat-log { scrollbar-color: #e4dfd5 transparent; }
+.msg.bot { background: #f3f0ea; color: var(--ink); }
+.msg.typing { color: #8a857d; }
+.chip { color: var(--ink); border-color: #e1dccf; }
+.chip:hover, .chip:focus-visible { color: var(--ink); background: #fff6d1; border-color: var(--duck); }
+.chat-form input { color: var(--ink); }
+.chat-form input::placeholder { color: #a39e95; }
+.chat-form button { color: var(--ink); border-color: #ece8e0; background: var(--duck); font-weight: 500; }
+.chat-form button:hover { background: #ffc800; }
+
 /* Responsive */
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; min-height: 0; }
