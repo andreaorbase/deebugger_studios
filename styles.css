@@ -583,3 +583,14 @@ h3 { font-size: 21px; }
 @media (max-width: 560px) {
   .members { grid-template-columns: 1fr; }
 }
+
+/* About: duck stage */
+.duck-stage { position: relative; height: 340px; }
+.ds-duck { position: absolute; left: calc(50% - 110px); top: 60px; width: 220px; height: 198px; animation: bob 5s ease-in-out infinite; filter: drop-shadow(0 24px 28px rgba(0, 0, 0, .55)); }
+.ds-shadow { position: absolute; left: 50%; top: 78%; width: 170px; height: 18px; margin-left: -85px; border-radius: 50%; background: rgba(0, 0, 0, .6); filter: blur(8px); animation: shadow 5s ease-in-out infinite; }
+.ds-orb { position: absolute; border-radius: 50%; animation: float 8s ease-in-out infinite; }
+.ds-orb.s1 { width: 90px; height: 90px; left: 6%; top: 8%; background: radial-gradient(circle at 32% 28%, #fff, var(--sky) 45%, #4fa9bd); }
+.ds-orb.s2 { width: 54px; height: 54px; left: 14%; bottom: 8%; background: radial-gradient(circle at 32% 28%, #fff, var(--green) 45%, #4fae5a); animation-delay: -3s; }
+.ds-orb.s3 { width: 30px; height: 30px; right: 10%; bottom: 24%; background: radial-gradient(circle at 32% 28%, #fff, var(--cream) 42%, #e5c33a); animation-delay: -5s; }
+.ds-bubble { position: absolute; right: 4%; top: 6%; margin: 0; padding: 8px 14px; border-radius: 14px 14px 14px 4px; background: #171a1f; box-shadow: 0 0 0 1px #262a31; color: var(--green); font-size: 13px; }
+@media (max-width: 960px) { .duck-stage { height: 280px; } .ds-duck { width: 160px; height: 144px; left: calc(50% - 80px); } .ds-shadow { top: 74%; } }

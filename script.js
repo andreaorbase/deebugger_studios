@@ -167,7 +167,7 @@
   var REPLIES = {
     greeting: "Hi! How can we help you? Pick a question below or type your own.",
     services: "Two kinds of work:\n- Create: photo, video and multimedia editing\n- Build: landing pages, small business websites, and web or mobile apps",
-    build: "Yes! We're computer science students, and we build landing pages (from $80), small business websites (from $200) and web or mobile apps (from $500). Describe your idea in the form below for a quote.",
+    build: "Yes! We build landing pages (from $80), small business websites (from $200) and web or mobile apps (from $500). Describe your idea in the form below for a quote.",
     price: "Starting prices:\n- Photo editing from $3 per photo\n- Video editing from $15 per video\n- Multimedia from $10 per project\n- Landing page from $80\n- Business website from $200\n- Apps from $500\nSend your files with the form below for an exact quote.",
     time: "Photo and video edits are usually done in 24 to 48 hours. Websites and apps get a timeline we agree on before we start.",
     files: "Use the Send your files form on this page. Upload files or paste a Google Drive or Dropbox link.",
