@@ -59,7 +59,7 @@
       <div class="wrap hero">
         <div>
           <p class="code">$ deebugger --create --build</p>
-          <h1>We debug your ideas into pixels and code.</h1>
+          <h1>Send it rough. <span class="hl">Get it polished.</span></h1>
           <p class="lede">We edit your photos and videos in 24 to 48 hours, and build your websites and apps.</p>
           <a class="btn btn-lg js-quote" href="#send">Get a quote in 1 minute</a>
           <p class="dm-links">or message us on
@@ -127,19 +127,22 @@
     <section class="white torn" id="services">
       <div class="wrap">
         <h2>Services and prices</h2>
-        <p class="sub">You always get an exact quote before you pay.</p>
+        <div class="price-head">
+          <p class="sub">You always get an exact quote before you pay.</p>
+          <button class="btn btn-sm" id="currency" type="button">Show in US dollars</button>
+        </div>
         <div class="menus">
           <div>
             <h3 class="menu-title">Create</h3>
             <ul class="menu">
               <li id="photo-editing"><a class="js-service" data-service="Photo editing" href="#send">
-                <strong>Photo editing</strong><span class="price">from $3 <small>per photo</small></span>
+                <strong>Photo editing</strong><span class="price" data-php="200">from <span class="amount">₱200</span> <small>per photo</small></span>
                 <span class="what">Retouching, color correction, background removal</span><span class="go">Get a quote</span></a></li>
               <li id="video-editing"><a class="js-service" data-service="Video editing" href="#send">
-                <strong>Video editing</strong><span class="price">from $15 <small>per video</small></span>
+                <strong>Video editing</strong><span class="price" data-php="950">from <span class="amount">₱950</span> <small>per video</small></span>
                 <span class="what">Reels, TikToks, Shorts, events, captions, audio cleanup</span><span class="go">Get a quote</span></a></li>
               <li id="multimedia-editing"><a class="js-service" data-service="Multimedia editing" href="#send">
-                <strong>Multimedia editing</strong><span class="price">from $10 <small>per project</small></span>
+                <strong>Multimedia editing</strong><span class="price" data-php="650">from <span class="amount">₱650</span> <small>per project</small></span>
                 <span class="what">Slideshows, social media packs, simple motion graphics</span><span class="go">Get a quote</span></a></li>
             </ul>
           </div>
@@ -147,13 +150,13 @@
             <h3 class="menu-title">Build <span class="booking">Now booking</span></h3>
             <ul class="menu">
               <li id="landing-page"><a class="js-service" data-service="Landing page" href="#send">
-                <strong>Landing page</strong><span class="price">from $80</span>
+                <strong>Landing page</strong><span class="price" data-php="5000">from <span class="amount">₱5,000</span></span>
                 <span class="what">One mobile-friendly page with a contact form or booking link</span><span class="go">Get a quote</span></a></li>
               <li id="business-website"><a class="js-service" data-service="Small business website" href="#send">
-                <strong>Small business website</strong><span class="price">from $200</span>
+                <strong>Small business website</strong><span class="price" data-php="13000">from <span class="amount">₱13,000</span></span>
                 <span class="what">Up to 5 pages, menu or products, basic SEO and analytics</span><span class="go">Get a quote</span></a></li>
               <li id="web-apps"><a class="js-service" data-service="Web or mobile app" href="#send">
-                <strong>Web and mobile apps</strong><span class="price">from $500</span>
+                <strong>Web and mobile apps</strong><span class="price" data-php="32000">from <span class="amount">₱32,000</span></span>
                 <span class="what">Booking, ordering or inventory tools, with logins and a database</span><span class="go">Get a quote</span></a></li>
             </ul>
           </div>
@@ -163,7 +166,7 @@
             <h3>Launch kit <span class="booking">Now booking</span></h3>
             <p>Create and Build together: a landing page, a cleaned-up logo, 10 edited product photos and one promo video.</p>
           </div>
-          <p class="price">from $250</p>
+          <p class="price" data-php="16000">from <span class="amount">₱16,000</span></p>
           <a class="btn js-service" data-service="Launch kit bundle" href="#send">Get a quote</a>
         </div>
       </div>

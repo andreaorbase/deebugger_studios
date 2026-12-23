@@ -11,6 +11,7 @@
     instagram: "",    // e.g. "https://ig.me/m/yourusername"
     discord: "",      // e.g. "https://discord.gg/yourinvite"
     quoteUrl: "",     // main "Get a quote" button. Empty = scroll to the form. Could be the Messenger link.
+    pesosPerDollar: 64, // used by the "Show in US dollars" button. Update it now and then.
     formEndpoint: ""  // e.g. a Formspree or Getform URL that accepts file uploads
   };
 
@@ -80,6 +81,31 @@
   document.querySelectorAll(".js-service").forEach(function (a) {
     a.addEventListener("click", function () { select.value = a.getAttribute("data-service"); });
   });
+
+  // ---------------------------------------------------------------
+  // Prices: set in pesos in index.html (data-php), shown in dollars on request
+  // ---------------------------------------------------------------
+  var currency = "php";
+  var currencyBtn = document.getElementById("currency");
+  function money(pesos) {
+    return currency === "php"
+      ? "\u20b1" + pesos.toLocaleString("en-US")
+      : "$" + Math.max(1, Math.round(pesos / CONFIG.pesosPerDollar)).toLocaleString("en-US");
+  }
+  function priceOf(id) {
+    return money(Number(document.querySelector("#" + id + " .price").getAttribute("data-php")));
+  }
+  function showPrices() {
+    document.querySelectorAll(".price").forEach(function (el) {
+      el.querySelector(".amount").textContent = money(Number(el.getAttribute("data-php")));
+    });
+    currencyBtn.textContent = currency === "php" ? "Show in US dollars" : "Show in pesos";
+  }
+  currencyBtn.addEventListener("click", function () {
+    currency = currency === "php" ? "usd" : "php";
+    showPrices();
+  });
+  showPrices();
 
   // ---------------------------------------------------------------
   // Drop form
@@ -157,8 +183,8 @@
   var REPLIES = {
     greeting: "Hi! How can we help you? Pick a question below or type your own.",
     services: "Two kinds of work:\n- Create: photo, video and multimedia editing\n- Build: landing pages, small business websites, and web or mobile apps",
-    build: "Yes! We build landing pages (from $80), small business websites (from $200) and web or mobile apps (from $500). Describe your idea in the form below for a quote.",
-    price: "Starting prices:\n- Photo editing from $3 per photo\n- Video editing from $15 per video\n- Multimedia from $10 per project\n- Landing page from $80\n- Business website from $200\n- Apps from $500\nSend your files with the form below for an exact quote.",
+    build: "Yes! We build landing pages (from {landing-page}), small business websites (from {business-website}) and web or mobile apps (from {web-apps}). Describe your idea in the form below for a quote.",
+    price: "Starting prices:\n- Photo editing from {photo-editing} per photo\n- Video editing from {video-editing} per video\n- Multimedia from {multimedia-editing} per project\n- Landing page from {landing-page}\n- Business website from {business-website}\n- Apps from {web-apps}\nSend your files with the form below for an exact quote.",
     time: "Photo and video edits are usually done in 24 to 48 hours. Websites and apps get a timeline we agree on before we start.",
     files: "Use the Get a quote form on this page. Upload files or paste a Google Drive or Dropbox link.",
     payment: "We accept PayPal, GCash and bank transfer. You get a quote first, then pay to start.",
@@ -197,7 +223,10 @@
   function getReply(input) {
     var key = input.key || matchKey(input.text);
     return new Promise(function (resolve) {
-      setTimeout(function () { resolve(REPLIES[key] || REPLIES.fallback); }, 550);
+      setTimeout(function () { 
+        var reply = REPLIES[key] || REPLIES.fallback;
+        resolve(reply.replace(/\{([a-z-]+)\}/g, function (_, id) { return priceOf(id); }));
+      }, 550);
     });
   }
 
