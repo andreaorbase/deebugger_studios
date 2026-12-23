@@ -66,10 +66,7 @@
     "photo-editing": "Photo editing",
     "video-editing": "Video editing",
     "multimedia-editing": "Multimedia editing",
-    "landing-page": "Landing page",
-    "business-website": "Small business website",
-    "web-apps": "Web or mobile app",
-    "launch-kit": "Launch kit bundle"
+    "business-website": "Small business website"
   };
   function applyHash() {
     var h = location.hash.replace("#", "");
@@ -87,10 +84,13 @@
   // ---------------------------------------------------------------
   var currency = "php";
   var currencyBtn = document.getElementById("currency");
+  function dollars(n) { // cents only for small amounts
+    return n < 10 ? n.toFixed(2) : Math.round(n).toLocaleString("en-US");
+  }
   function money(pesos) {
     return currency === "php"
       ? "\u20b1" + pesos.toLocaleString("en-US")
-      : "$" + Math.max(1, Math.round(pesos / CONFIG.pesosPerDollar)).toLocaleString("en-US");
+      : "$" + dollars(pesos / CONFIG.pesosPerDollar);
   }
   function priceOf(id) {
     return money(Number(document.querySelector("#" + id + " .price").getAttribute("data-php")));
@@ -173,7 +173,7 @@
   // ---------------------------------------------------------------
   var QUICK = [
     { label: "How much does it cost?", key: "price" },
-    { label: "Do you build websites and apps?", key: "build" },
+    { label: "Do you build websites?", key: "build" },
     { label: "How long does it take?", key: "time" },
     { label: "How do I send my files?", key: "files" },
     { label: "How do I pay?", key: "payment" },
@@ -182,10 +182,10 @@
 
   var REPLIES = {
     greeting: "Hi! How can we help you? Pick a question below or type your own.",
-    services: "Two kinds of work:\n- Create: photo, video and multimedia editing\n- Build: landing pages, small business websites, and web or mobile apps",
-    build: "Yes! We build landing pages (from {landing-page}), small business websites (from {business-website}) and web or mobile apps (from {web-apps}). Describe your idea in the form below for a quote.",
-    price: "Starting prices:\n- Photo editing from {photo-editing} per photo\n- Video editing from {video-editing} per video\n- Multimedia from {multimedia-editing} per project\n- Landing page from {landing-page}\n- Business website from {business-website}\n- Apps from {web-apps}\nSend your files with the form below for an exact quote.",
-    time: "Photo and video edits are usually done in 24 to 48 hours. Websites and apps get a timeline we agree on before we start.",
+    services: "Two kinds of work:\n- Create: photo, video and multimedia editing\n- Build: small business websites",
+    build: "Yes! We build small business websites from {business-website}. Describe yours in the form below for a quote. If you need something else, like an app, tell us there and we will let you know if we can take it.",
+    price: "Starting prices:\n- Photo editing from {photo-editing} per photo\n- Video editing from {video-editing} per video\n- Multimedia from {multimedia-editing} per project\n- Small business website from {business-website}\nSend your files with the form below for an exact quote.",
+    time: "Photo and video edits are usually done in 24 to 48 hours. Websites get a timeline we agree on before we start.",
     files: "Use the Get a quote form on this page. Upload files or paste a Google Drive or Dropbox link.",
     payment: "We accept PayPal, GCash and bank transfer. You get a quote first, then pay to start.",
     revisions: "Small revisions are free. Just tell us what to change.",
