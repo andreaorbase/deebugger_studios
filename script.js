@@ -6,9 +6,10 @@
   // Leave a value empty ("") to keep the placeholder behaviour.
   // ---------------------------------------------------------------
   var CONFIG = {
-    messenger: "",    // e.g. "https://m.me/yourpage"
-    whatsapp: "",     // e.g. "https://wa.me/639XXXXXXXXX"
     reddit: "",       // e.g. "https://www.reddit.com/message/compose/?to=yourusername"
+    messenger: "",    // e.g. "https://m.me/yourpage"
+    instagram: "",    // e.g. "https://ig.me/m/yourusername"
+    discord: "",      // e.g. "https://discord.gg/yourinvite"
     quoteUrl: "",     // main "Get a quote" button. Empty = scroll to the form. Could be the Messenger link.
     formEndpoint: ""  // e.g. a Formspree or Getform URL that accepts file uploads
   };
@@ -32,7 +33,7 @@
       a.rel = "noopener";
     });
   }
-  var DM_NAMES = { messenger: "Messenger", whatsapp: "WhatsApp", reddit: "Reddit" };
+  var DM_NAMES = { reddit: "Reddit", messenger: "Messenger", instagram: "Instagram", discord: "Discord" };
   document.querySelectorAll(".js-dm").forEach(function (a) {
     var url = CONFIG[a.getAttribute("data-dm")];
     if (url) {
@@ -49,7 +50,7 @@
   // ---------------------------------------------------------------
   // Before / after sliders
   // ---------------------------------------------------------------
-  document.querySelectorAll(".ba").forEach(function (fig) {
+  document.querySelectorAll(".ba-frame").forEach(function (fig) {
     var range = fig.querySelector(".ba-range");
     function set() { fig.style.setProperty("--pos", range.value + "%"); }
     range.addEventListener("input", set);
@@ -80,17 +81,6 @@
     a.addEventListener("click", function () { select.value = a.getAttribute("data-service"); });
   });
 
-  document.querySelectorAll(".copy-link").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var url = location.origin + location.pathname + "#" + btn.getAttribute("data-hash");
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(url).then(function () { toast("Link copied"); }, function () { toast(url); });
-      } else {
-        toast(url);
-      }
-    });
-  });
-
   // ---------------------------------------------------------------
   // Drop form
   // ---------------------------------------------------------------
@@ -102,7 +92,7 @@
 
   function showFiles() {
     var n = fileInput.files.length;
-    fileNames.textContent = n === 0 ? "Photos or short clips"
+    fileNames.textContent = n === 0 ? "Drop files here or click to upload"
       : n === 1 ? fileInput.files[0].name
       : n + " files selected";
   }
@@ -170,10 +160,10 @@
     build: "Yes! We build landing pages (from $80), small business websites (from $200) and web or mobile apps (from $500). Describe your idea in the form below for a quote.",
     price: "Starting prices:\n- Photo editing from $3 per photo\n- Video editing from $15 per video\n- Multimedia from $10 per project\n- Landing page from $80\n- Business website from $200\n- Apps from $500\nSend your files with the form below for an exact quote.",
     time: "Photo and video edits are usually done in 24 to 48 hours. Websites and apps get a timeline we agree on before we start.",
-    files: "Use the Send your files form on this page. Upload files or paste a Google Drive or Dropbox link.",
+    files: "Use the Get a quote form on this page. Upload files or paste a Google Drive or Dropbox link.",
     payment: "We accept PayPal, GCash and bank transfer. You get a quote first, then pay to start.",
     revisions: "Small revisions are free. Just tell us what to change.",
-    human: "Sure. Leave your email in the form below, or DM us on Messenger, WhatsApp or Reddit, and one of us will reply directly.",
+    human: "Sure. Leave your email in the form below, or message us on Reddit, Messenger, Instagram or Discord, and one of us will reply directly.",
     thanks: "You're welcome! Anything else?",
     fallback: "Thanks for your message. For an exact quote, send your files with the form below and we will reply soon."
   };
