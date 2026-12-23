@@ -134,12 +134,19 @@ h3 { font-size: 20px; font-weight: 700; line-height: 1.3; }
 .offer li + li { margin-top: 6px; }
 
 /* Steps */
-.steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 44px; }
-.steps li { counter-increment: s; }
-.steps li::before { content: counter(s); display: block; margin-bottom: 12px; font: 400 52px/1 var(--display); color: var(--sky); }
-.steps li:nth-child(2)::before { color: var(--green); }
-.steps li:nth-child(3)::before { color: var(--cream); }
-.steps p { margin-top: 8px; color: var(--soft); max-width: 300px; }
+.steps { counter-reset: s; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 52px; }
+.steps li { counter-increment: s; position: relative; padding-right: 32px; }
+.steps li::before {
+  content: counter(s); position: relative; z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 22px;
+  border-radius: 50%; font: 400 26px/1 var(--display); color: var(--black);
+  background: var(--step) var(--paper); background-size: 640px; background-blend-mode: multiply;
+}
+.steps li:not(:last-child)::after { content: ""; position: absolute; top: 27px; left: 68px; right: 12px; height: 2px; background: #6b6b6d; }
+.steps li:nth-child(1) { --step: var(--sky); }
+.steps li:nth-child(2) { --step: var(--green); }
+.steps li:nth-child(3) { --step: var(--butter); }
+.steps li:nth-child(4) { --step: var(--cream); }
+.steps p { margin-top: 8px; color: var(--soft); }
 .tools { margin-top: 72px; padding-top: 48px; border-top: 1px solid var(--line); text-align: center; }
 .tools h3 { margin-bottom: 36px; }
 .tools ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px 12px; }
@@ -219,8 +226,11 @@ h3 { font-size: 20px; font-weight: 700; line-height: 1.3; }
   .sheet { aspect-ratio: 5 / 4; }
   .sheet img { width: 54%; }
   .ba-grid, .steps, .reviews { grid-template-columns: 1fr; }
-  .steps { gap: 32px; }
-  .steps p { max-width: 420px; }
+  .steps li { display: flex; gap: 20px; padding: 0 0 36px; }
+  .steps li:last-child { padding-bottom: 0; }
+  .steps li::before { flex: none; width: 48px; height: 48px; margin: 0; font-size: 22px; }
+  .steps li:not(:last-child)::after { top: 58px; bottom: 10px; left: 23px; right: auto; width: 2px; height: auto; }
+  .steps li > div { padding-top: 9px; }
   .menus { row-gap: 48px; }
 }
 @media (max-width: 640px) {
