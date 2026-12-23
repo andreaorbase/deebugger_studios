@@ -9,38 +9,9 @@
   <link rel="preload" href="fonts/fredoka-one.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Change the ?v= value whenever styles.css or script.js changes, so browsers load the new file -->
-  <link rel="stylesheet" href="styles.css?v=80ffb37b">
+  <link rel="stylesheet" href="styles.css?v=e2c33443">
 </head>
 <body>
-  <!-- Sample pictures for the before/after sliders. Remove once real edits are in. -->
-  <svg class="sr-only" aria-hidden="true" focusable="false">
-    <symbol id="scene-portrait" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
-      <rect width="400" height="300" fill="#badf9c"/>
-      <path d="M70 300c4-62 52-92 130-92s126 30 130 92z" fill="#7db6d1"/>
-      <path d="M176 176h48v44c-12 14-36 14-48 0z" fill="#e3ab88"/>
-      <path d="M134 122c0-52 28-82 68-82s66 30 66 82c0 30-6 52-14 62H148c-8-10-14-32-14-62z" fill="#3a2c2a"/>
-      <ellipse cx="200" cy="134" rx="44" ry="54" fill="#f3c3a2"/>
-      <path d="M154 124c6-34 30-46 58-46 20 0 34 16 36 42-34 0-56-10-66-24-6 14-16 24-28 28z" fill="#3a2c2a"/>
-      <path d="M182 156c10 10 26 10 36 0" fill="none" stroke="#a8604c" stroke-width="4" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="scene-product" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
-      <rect width="400" height="300" fill="#fef0a4"/>
-      <rect y="222" width="400" height="78" fill="#e3e999"/>
-      <ellipse cx="210" cy="246" rx="74" ry="9" fill="#a9ae62" opacity=".6"/>
-      <rect x="180" y="44" width="40" height="34" rx="5" fill="#24343a"/>
-      <path d="M156 106c0-20 14-30 44-30s44 10 44 30v126c0 8-6 14-14 14h-60c-8 0-14-6-14-14z" fill="#7db6d1"/>
-      <rect x="156" y="132" width="88" height="66" fill="#fbfaf6"/>
-      <path d="M172 154h56M172 172h36" stroke="#24343a" stroke-width="6" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="scene-video" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
-      <rect width="400" height="300" fill="#9bdbe8"/>
-      <circle cx="292" cy="84" r="34" fill="#fef0a4"/>
-      <path d="M0 216l92-88 70 62 54-44 98 82 86-46v118H0z" fill="#7db6d1"/>
-      <path d="M0 238c80-34 150-26 220-6s130 14 180-10v78H0z" fill="#99d79e"/>
-      <path d="M0 272c90-24 200-14 400 0v28H0z" fill="#badf9c"/>
-    </symbol>
-  </svg>
-
   <header class="site-header black">
     <a class="brand" href="#top" aria-label="Deebugger Studios home">
       <img src="assets/duck.svg" alt="" width="38" height="33">
@@ -80,47 +51,56 @@
     <section class="black" id="work">
       <div class="wrap wrap-after-hero">
         <h2>Our work</h2>
-        <p class="sub">Drag to compare. These are samples while we prepare real client edits.</p>
-        <!-- For a real edit, replace each <svg> with <img src="..." alt="">: first the after, then the before. -->
+        <p class="sub">Drag each picture to compare before and after.</p>
         <div class="ba-grid">
           <figure class="ba">
             <div class="ba-frame">
-              <div class="ba-layer"><svg><use href="#scene-portrait"/></svg></div>
-              <div class="ba-layer ba-before"><svg><use href="#scene-portrait"/></svg></div>
+              <div class="ba-layer"><img src="assets/work/graduation-after.webp?v=2" alt="Same photo with neat hair and a brighter smile" width="640" height="720" loading="lazy"></div>
+              <div class="ba-layer ba-before"><img src="assets/work/graduation-before.webp?v=2" alt="Graduation photo with stray hairs" width="640" height="720" loading="lazy"></div>
+              <span class="ba-tag">Before</span><span class="ba-tag ba-tag-after">After</span>
               <span class="ba-handle" aria-hidden="true"></span>
-              <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare portrait before and after">
+              <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: Graduation photo retouch">
             </div>
-            <figcaption>Portrait retouch</figcaption>
+            <figcaption>Graduation photo retouch</figcaption>
           </figure>
           <figure class="ba">
             <div class="ba-frame">
-              <div class="ba-layer"><svg><use href="#scene-product"/></svg></div>
-              <div class="ba-layer ba-before"><svg><use href="#scene-product"/></svg></div>
+              <div class="ba-layer"><img src="assets/work/shirt-after.webp?v=2" alt="Same shirt with the creases smoothed" width="640" height="720" loading="lazy"></div>
+              <div class="ba-layer ba-before"><img src="assets/work/shirt-before.webp?v=2" alt="Black shirt with creases" width="640" height="720" loading="lazy"></div>
+              <span class="ba-tag">Before</span><span class="ba-tag ba-tag-after">After</span>
               <span class="ba-handle" aria-hidden="true"></span>
-              <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare product photo before and after">
+              <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: Shirt crease cleanup">
             </div>
-            <figcaption>Product photo</figcaption>
+            <figcaption>Shirt crease cleanup</figcaption>
           </figure>
           <figure class="ba">
             <div class="ba-frame">
-              <div class="ba-layer"><svg><use href="#scene-video"/></svg></div>
-              <div class="ba-layer ba-before"><svg><use href="#scene-video"/></svg></div>
+              <div class="ba-layer"><img src="assets/work/product-after.webp?v=2" alt="Same jar on clean white" width="640" height="720" loading="lazy"></div>
+              <div class="ba-layer ba-before"><img src="assets/work/product-before.webp?v=2" alt="Product jar on gray with a shadow" width="640" height="720" loading="lazy"></div>
+              <span class="ba-tag">Before</span><span class="ba-tag ba-tag-after">After</span>
               <span class="ba-handle" aria-hidden="true"></span>
-              <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare video color grade before and after">
+              <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: Background and shadow removal">
             </div>
-            <figcaption>Video color grade</figcaption>
+            <figcaption>Background and shadow removal</figcaption>
           </figure>
         </div>
-
-        <!-- Build portfolio. Copy this <article> to add the class project or client sites. -->
-        <article class="project">
-          <img src="assets/this-website.webp" alt="Top of the Deebugger Studios website" width="960" height="600" loading="lazy">
-          <div>
-            <h3>This website</h3>
-            <p>Our first build client was ourselves. We designed and coded it from scratch.</p>
-            <a href="https://github.com/andreaorbase/deebugger_studios" target="_blank" rel="noopener">View the code on GitHub</a>
-          </div>
-        </article>
+        <div class="work-row">
+          <figure class="ba">
+            <div class="ba-frame">
+              <div class="ba-layer"><img src="assets/work/cat-after.webp?v=2" alt="Same cat face as a clean digital logo" width="960" height="600" loading="lazy"></div>
+              <div class="ba-layer ba-before"><img src="assets/work/cat-before.webp?v=2" alt="Cat face drawn on black leather" width="960" height="600" loading="lazy"></div>
+              <span class="ba-tag">Before</span><span class="ba-tag ba-tag-after">After</span>
+              <span class="ba-handle" aria-hidden="true"></span>
+              <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: Hand drawing turned into a logo">
+            </div>
+            <figcaption>Hand drawing turned into a logo</figcaption>
+          </figure>
+          <!-- Build portfolio. Copy this <figure> to add client sites. -->
+          <figure>
+            <img src="assets/this-website.webp" alt="Top of the Deebugger Studios website" width="960" height="600" loading="lazy">
+            <figcaption>This website, designed and coded by us. <a href="https://github.com/andreaorbase/deebugger_studios" target="_blank" rel="noopener">View the code</a></figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
