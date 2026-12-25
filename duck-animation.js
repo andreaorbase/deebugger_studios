@@ -5,8 +5,8 @@
   if (!canvas) return;
 
   // ---- Easy to change ----
-  var SCENE = 2;                                   // seconds per scene
-  var HOLD = { start: 0.4, code: 0.5, end: 0.6 };  // short pauses
+  var SCENE = 1;                                    // seconds per scene
+  var HOLD = { start: 0.2, code: 0.25, end: 0.3 };  // short pauses
   var CODE = ">_ edit().polish().send();";
   var HUES = ["#8e6bd9", "#7db6d1", "#5db56a", "#fbcb37"]; // slider, bottom to top
   // ------------------------
