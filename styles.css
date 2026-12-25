@@ -111,6 +111,8 @@ h3 { font-size: 20px; font-weight: 700; line-height: 1.3; }
 .work-row .ba-frame { aspect-ratio: 8 / 5; }
 .work-row figure > img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 1px var(--line); }
 
+.icon { display: block; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
 /* Prices */
 .price-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; margin-top: 14px; }
 .price-head .sub { margin: 0; }
@@ -119,7 +121,10 @@ h3 { font-size: 20px; font-weight: 700; line-height: 1.3; }
 .booking { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 4px 10px; border-radius: 6px; background: var(--lime); font: 500 14px/1.3 var(--text); }
 .menu li, .offer { scroll-margin-top: 40px; }
 .menu li { border-bottom: 1px solid var(--line); }
-.menu a { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 20px 0; text-decoration: none; }
+.menu a { display: grid; grid-template-columns: 44px 1fr auto; gap: 4px 18px; padding: 20px 0; text-decoration: none; }
+.menu .icon, .offer .icon { width: 44px; height: 44px; }
+.menu .icon { grid-row: span 2; margin-top: 2px; }
+.offer .icon { flex: none; }
 .menu strong { font-size: 19px; }
 .price { font-weight: 700; font-size: 19px; text-align: right; }
 .price small { font-weight: 400; font-size: 15px; color: var(--soft); }
@@ -128,7 +133,8 @@ h3 { font-size: 20px; font-weight: 700; line-height: 1.3; }
 .menu a:hover .go { text-decoration-thickness: 2px; }
 .menu li:target, .offer:target { background: var(--cream); box-shadow: 0 0 0 14px var(--cream); border-color: transparent; }
 .offer { padding: 20px 0; }
-.offer-top { display: flex; justify-content: space-between; gap: 20px; font-size: 19px; }
+.offer-top { display: flex; align-items: center; gap: 18px; font-size: 19px; }
+.offer-top .price { margin-left: auto; }
 .offer .price { white-space: nowrap; }
 .offer ul { margin: 12px 0 26px; padding-left: 20px; list-style: disc; color: var(--soft); }
 .offer li + li { margin-top: 6px; }
@@ -136,12 +142,13 @@ h3 { font-size: 20px; font-weight: 700; line-height: 1.3; }
 /* Steps */
 .steps { counter-reset: s; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 52px; }
 .steps li { counter-increment: s; position: relative; padding-right: 32px; }
-.steps li::before {
-  content: counter(s); position: relative; z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 22px;
-  border-radius: 50%; font: 400 26px/1 var(--display); color: var(--black);
-  background: var(--step) var(--paper); background-size: 640px; background-blend-mode: multiply;
+.step-icon {
+  position: relative; z-index: 1; display: grid; place-items: center; width: 60px; height: 60px; margin-bottom: 22px;
+  border-radius: 50%; color: var(--black); background: var(--step) var(--paper); background-size: 640px; background-blend-mode: multiply;
 }
-.steps li:not(:last-child)::after { content: ""; position: absolute; top: 27px; left: 68px; right: 12px; height: 2px; background: #6b6b6d; }
+.step-icon .icon { width: 32px; height: 32px; stroke-width: 3.2; }
+.steps h3::before { content: counter(s) ". "; }
+.steps li:not(:last-child)::after { content: ""; position: absolute; top: 29px; left: 72px; right: 12px; height: 2px; background: #6b6b6d; }
 .steps li:nth-child(1) { --step: var(--sky); }
 .steps li:nth-child(2) { --step: var(--green); }
 .steps li:nth-child(3) { --step: var(--butter); }
@@ -155,9 +162,10 @@ h3 { font-size: 20px; font-weight: 700; line-height: 1.3; }
 .tools svg { display: block; width: 32px; height: 32px; margin: 0 auto 10px; fill: currentColor; }
 
 /* About */
-.about { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px clamp(36px, 6vw, 80px); padding-top: 88px; padding-bottom: 88px; }
+.about { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px clamp(36px, 6vw, 80px); padding-top: 88px; padding-bottom: 88px; }
 .about h2 { margin-top: 12px; }
-.about > p { font-size: 19px; }
+.about p:not(.code) { margin-top: 18px; font-size: 18px; }
+.about-art { display: block; width: 100%; height: auto; }
 
 /* Reviews */
 .reviews { display: grid; grid-template-columns: 1fr 1fr; gap: 44px clamp(28px, 4vw, 56px); margin-top: 40px; }
@@ -227,8 +235,9 @@ h3 { font-size: 20px; font-weight: 700; line-height: 1.3; }
   .ba-grid, .steps, .reviews { grid-template-columns: 1fr; }
   .steps li { display: flex; gap: 20px; padding: 0 0 36px; }
   .steps li:last-child { padding-bottom: 0; }
-  .steps li::before { flex: none; width: 48px; height: 48px; margin: 0; font-size: 22px; }
-  .steps li:not(:last-child)::after { top: 58px; bottom: 10px; left: 23px; right: auto; width: 2px; height: auto; }
+  .step-icon { flex: none; width: 52px; height: 52px; margin: 0; }
+  .step-icon .icon { width: 28px; height: 28px; }
+  .steps li:not(:last-child)::after { top: 62px; bottom: 10px; left: 25px; right: auto; width: 2px; height: auto; }
   .steps li > div { padding-top: 9px; }
   .menus { row-gap: 48px; }
 }
@@ -239,7 +248,9 @@ h3 { font-size: 20px; font-weight: 700; line-height: 1.3; }
   .site-header .btn { padding: 9px 13px; }
   .chat-toggle span { display: none; }
   .hero .btn { display: block; }
-  .menu a { grid-template-columns: 1fr auto; }
+  .menu a { grid-template-columns: 36px 1fr auto; gap: 4px 14px; }
+  .menu .icon, .offer .icon { width: 36px; height: 36px; }
+  .offer-top { gap: 14px; }
   .price small { display: block; line-height: 1.2; }
   .bubble { padding: 18px 18px 20px; }
   .who { gap: 2px 8px; font-size: 15px; }
