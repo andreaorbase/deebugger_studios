@@ -9,6 +9,7 @@
   var HOLD = { start: 0.2, code: 0.25, end: 0.3 };  // short pauses
   var CODE = ">_ edit().polish().send();";
   var HUES = ["#8e6bd9", "#7db6d1", "#5db56a", "#fbcb37"]; // slider, bottom to top
+  var LEVELS = { middle: [0.78, 0.32], right: [0.3, 0.68] }; // where these circles start and end: 0 bottom, 1 top
   // ------------------------
 
   var VIEW = { x: 165, y: 288, w: 1326, h: 1190 };
@@ -119,8 +120,8 @@
 
     // sliders, scene 2
     slider(202, STOPS, hue, color);
-    slider(264, [[244, 243, 239], color], hue, color);
-    slider(326, [[27, 27, 28], color], hue, color);
+    slider(264, [[244, 243, 239], color], mix(LEVELS.middle[0], LEVELS.middle[1], hue), color);
+    slider(326, [[27, 27, 28], color], mix(LEVELS.right[0], LEVELS.right[1], hue), color);
 
     // code line, scene 3
     ctx.font = "700 66px 'JetBrains Mono', Consolas, monospace"; ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
