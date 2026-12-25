@@ -9,7 +9,7 @@
   <link rel="preload" href="fonts/fredoka-one.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Change the ?v= value whenever styles.css or script.js changes, so browsers load the new file -->
-  <link rel="stylesheet" href="styles.css?v=62be0162">
+  <link rel="stylesheet" href="styles.css?v=f34ff5b2">
 </head>
 <body>
   <header class="site-header black">
@@ -30,7 +30,6 @@
     <section class="black">
       <div class="wrap hero">
         <div>
-          <p class="code">$ deebugger --create --build</p>
           <h1>We make your work <span class="hl">look its best.</span></h1>
           <p class="lede">We edit your photos and videos in less than 24 hours, and build websites for small businesses.</p>
           <a class="btn btn-lg js-quote" href="#send">Get a quote in 1 minute</a>
@@ -41,10 +40,12 @@
             <a class="js-dm" data-dm="discord" href="#send">Discord</a>
           </p>
         </div>
-        <!-- Duck files: assets/duck.webp (here), duck-small.webp (header, footer) and favicon.png (browser tab). -->
-        <div class="sheet-shadow">
-          <div class="sheet"><img src="assets/duck.webp" alt="Yellow rubber duck, our logo" width="900" height="830"></div>
-        </div>
+        <!-- Animation: duck-animation.js, pictures in assets/hero. The still duck shows until it loads.
+             Logo files: assets/duck-small.webp (header, footer) and favicon.png (browser tab). -->
+        <button class="stage" type="button" aria-label="Pause the duck animation">
+          <img src="assets/duck.webp" alt="" width="900" height="830">
+          <canvas id="duck-animation" width="1326" height="1190" aria-hidden="true"></canvas>
+        </button>
       </div>
     </section>
 
@@ -315,5 +316,6 @@
   <p class="toast" id="toast" role="status" aria-live="polite"></p>
 
   <script src="script.js?v=59877167"></script>
+  <script src="duck-animation.js?v=404ea22c"></script>
 </body>
 </html>
