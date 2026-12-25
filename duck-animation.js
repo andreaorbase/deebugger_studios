@@ -86,10 +86,6 @@
     ctx.drawImage(img["duck-face"], x, y, s, s);
   }
 
-  function hsb(c) {
-    var hi = Math.max.apply(0, c), lo = Math.min.apply(0, c);
-    return { s: hi ? (hi - lo) / hi : 0, b: hi / 255, pure: c.map(function (v) { return hi === lo ? 255 : (v - lo) / (hi - lo) * 255; }) };
-  }
   function slider(x, stops, value, fill) {
     var g = ctx.createLinearGradient(0, 1165, 0, 442);
     stops.forEach(function (c, i) { g.addColorStop(i / (stops.length - 1), css(c)); });
@@ -108,7 +104,7 @@
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.imageSmoothingQuality = "high";
     ctx.setTransform(k, 0, 0, k, -VIEW.x * k, -VIEW.y * k);
     var size = ease((s - A) / SCENE), hue = ease((s - B) / SCENE), typed = clamp((s - C) / (SCENE * 0.92)), hide = (s - E) / SCENE;
-    var color = hueAt(hue), c = css(color), tone = hsb(color);
+    var color = hueAt(hue), c = css(color);
 
     // frame
     ctx.strokeStyle = "rgba(255,255,255,.3)"; ctx.lineWidth = 2;
@@ -123,8 +119,8 @@
 
     // sliders, scene 2
     slider(202, STOPS, hue, color);
-    slider(264, [[tone.b * 255, tone.b * 255, tone.b * 255], tone.pure.map(function (v) { return v * tone.b; })], tone.s, color);
-    slider(326, [[27, 27, 28], tone.pure.map(function (v) { return mix(255, v, tone.s); })], tone.b, color);
+    slider(264, [[244, 243, 239], color], hue, color);
+    slider(326, [[27, 27, 28], color], hue, color);
 
     // code line, scene 3
     ctx.font = "700 66px 'JetBrains Mono', Consolas, monospace"; ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
