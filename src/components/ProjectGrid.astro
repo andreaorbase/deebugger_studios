@@ -9,7 +9,7 @@ const cards = Astro.props.items.map((p) => ({ ...p, service: services.find((s) =
 ---
 <ul class="project-grid">
   {cards.map((p, i) => (
-    <li class:list={{ "is-wide": p.service.group === "Build" }} hidden={i >= FIRST}>
+    <li class:list={{ "is-screen": p.service.group === "Build" }} hidden={i >= FIRST}>
       {p.pairs?.length ? (
         <BeforeAfter {...p.pairs[0]} title={p.title} class="project-shot" />
       ) : (
