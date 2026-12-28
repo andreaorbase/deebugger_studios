@@ -1,0 +1,35 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Questions from "../components/Questions.astro";
+import AskBand from "../components/AskBand.astro";
+import { faq } from "../data/faq";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.flatMap((group) => group.questions).map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
+};
+---
+<Layout
+  title="FAQ: photo editing, video editing and websites | Deebugger Studios"
+  description="Prices, delivery time, payment and revisions for photo editing, video editing and small business websites. We also fix bad AI photo edits."
+  schema={schema}
+>
+  <section class="white">
+    <div class="wrap page-top">
+      <h1>Questions and answers</h1>
+      <p class="sub">What clients ask before they send us a photo, a video or an idea.</p>
+      {faq.map((group) => (
+        <div class="faq-group" id={group.id}>
+          <h2>{group.title}</h2>
+          <Questions items={group.questions} />
+        </div>
+      ))}
+    </div>
+  </section>
+  <AskBand title="Still have a question?" text="Send it with the quote form, and we will reply by email." />
+</Layout>

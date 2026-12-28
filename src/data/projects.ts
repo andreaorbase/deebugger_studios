@@ -20,7 +20,7 @@ export interface Project {
   title: string;
   searchText?: string; // the text under the title in Google, up to 155 characters. Without it, the page joins needed, did and result.
   service: string; // the id of its main service in services.ts
-  onHomePage?: boolean; // the home page has room for three
+  homeSpot?: number; // its place on the home page, 1 to 6. Pick different kinds of work.
   pairs?: Pair[]; // before and after pictures. The card shows the first pair.
   pictures?: Picture[]; // other pictures. Without a pair, the card shows the first one.
   video?: { youtube: string; vertical?: boolean }; // any YouTube link. "Unlisted" works, "Private" does not.
@@ -44,6 +44,7 @@ export const projects: Project[] = [
     title: "KomyuTac commute guide",
     searchText: "A web app for Tacloban City commuters: jeepney and multicab routes, stops and fares on a map. Custom software by Deebugger Studios.",
     service: "custom-software",
+    homeSpot: 4,
     pictures: [wide("komyutac.webp", "Three phone screens of KomyuTac: a map of Tacloban City, the list of routes and one jeepney route")],
     needed: "An easy way for commuters in Tacloban City to know which jeepney or multicab to take, where to get on and off, and the fare.",
     did: "We are building a web app with a map, a place search and the city's official routes. Routes and fares come from official LTFRB documents.",
@@ -65,6 +66,7 @@ export const projects: Project[] = [
     title: "Alzar's Lechon Haus website",
     searchText: "Website for a lechon business in Allen, Northern Samar, with a price list, photo gallery and orders through Messenger.",
     service: "business-website",
+    homeSpot: 2,
     pictures: [wide("lechon-website.webp", "Top of the Alzar's Lechon Haus website, with lechon belly, starting prices and a Messenger order button")],
     needed: "A website for a lechon business in Allen, Northern Samar, where customers can see the prices and order through Messenger.",
     did: "We designed and built the site with a size and price picker, a photo gallery and the steps to order. The order buttons open a Messenger chat.",
@@ -87,6 +89,7 @@ export const projects: Project[] = [
     title: "Birthday Instagram carousel design",
     searchText: "Custom birthday Instagram carousel design from a photoshoot: a seamless, swipeable IG layout. For clients in the Philippines and worldwide.",
     service: "multimedia-editing",
+    homeSpot: 6,
     pictures: [picture(2000, 500)("birthday-carousel.webp", "Seamless birthday Instagram carousel design with photoshoot pictures and brown fur texture, blurred for privacy")],
     needed: "A birthday Instagram carousel made from photoshoot pictures. The client sent a leopard-print IG carousel layout and asked for the same vibe.",
     did: "We designed a custom layout with fur texture, photo frames, a playing card, zodiac text and a birthday line. The background runs from one slide to the next.",
@@ -97,7 +100,7 @@ export const projects: Project[] = [
     title: "Graduation photo retouch",
     searchText: "Graduation photo editing: stray hair removal, natural skin smoothing and teeth whitening. Grad pic retouching for clients in the Philippines and worldwide.",
     service: "photo-editing",
-    onHomePage: true,
+    homeSpot: 1,
     pairs: [{
       before: tall("graduation-before.webp?v=2", "Graduation photo before retouching, with stray hairs"),
       after: tall("graduation-after.webp?v=2", "Graduation photo after retouching, with smooth, darker hair and whiter teeth"),
@@ -112,7 +115,6 @@ export const projects: Project[] = [
     title: "Shirt crease cleanup",
     searchText: "Remove wrinkles from clothes in a photo: natural-looking shirt crease removal and photo retouching for clients in the Philippines and worldwide.",
     service: "photo-editing",
-    onHomePage: true,
     pairs: [{
       before: tall("shirt-before.webp?v=3", "Black shirt with creases before photo retouching"),
       after: tall("shirt-after.webp?v=3", "Same black shirt after wrinkle removal, with natural folds"),
@@ -126,7 +128,7 @@ export const projects: Project[] = [
     slug: "background-and-shadow-removal",
     title: "Background and shadow removal",
     service: "photo-editing",
-    onHomePage: true,
+    homeSpot: 3,
     pairs: [{
       before: tall("product-before.webp?v=3", "Product jar on gray with a shadow"),
       after: tall("product-after.webp?v=2", "Same jar on clean white"),
@@ -140,6 +142,7 @@ export const projects: Project[] = [
     title: "Hand-drawn cat and dog logo",
     searchText: "Turn a hand drawing into a digital logo: cat and dog art cleaned up for a logo and business cards. For clients in the Philippines and worldwide.",
     service: "photo-editing",
+    homeSpot: 5,
     pairs: [{
       before: wide("cat-before.webp?v=2", "Cat face drawn on black leather"),
       after: wide("cat-after.webp?v=2", "Same cat face as a clean digital logo"),
@@ -197,7 +200,10 @@ export const projects: Project[] = [
   },
 ];
 
+export const homeProjects = projects.filter((p) => p.homeSpot).sort((a, b) => a.homeSpot! - b.homeSpot!);
+
 // Stop the build on a mistake that would break a page
+if (homeProjects.map((p) => p.homeSpot).join() !== "1,2,3,4,5,6") throw new Error("Give each homeSpot from 1 to 6 to one project");
 for (const p of projects) {
   if (!services.some((s) => s.id === p.service)) throw new Error(`Project "${p.slug}": no service has the id "${p.service}"`);
   if (services.some((s) => s.id === p.slug)) throw new Error(`Project "${p.slug}": a service page already uses this address`);

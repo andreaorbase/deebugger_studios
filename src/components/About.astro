@@ -1,6 +1,18 @@
-<section class="white torn" id="about">
+---
+interface Props { fullPage?: boolean } // true on the About page
+const { fullPage } = Astro.props;
+const Heading = fullPage ? "h1" : "h2";
+// The bug animation is in global.css, under "Motion". motion.js starts it.
+const colors = ["#ff9a4d", "#fbcb37", "#9bdbe8", "#5db56a"];
+const burst = [...Array(8).keys()].map((i) => ({
+  color: colors[i % 4],
+  x: Math.round(Math.cos((i / 8) * Math.PI * 2) * 62),
+  y: Math.round(Math.sin((i / 8) * Math.PI * 2) * 46),
+}));
+---
+<section class:list={["white", { torn: !fullPage }]} id="about">
   <div class="wrap about">
-    <svg class="about-art" viewBox="0 0 560 400" role="img" aria-label="Our rubber duck looking at a bug on a line of code">
+    <svg class="about-art" viewBox="0 0 560 400" role="img" aria-label="Our rubber duck finds a bug on a line of code">
       <defs>
         <linearGradient id="bug-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc08a"/><stop offset=".45" stop-color="#ff9a4d"/><stop offset="1" stop-color="#e0661a"/></linearGradient>
         <filter id="art-shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#1b1b1c" flood-opacity=".22"/></filter>
@@ -14,20 +26,27 @@
         <path d="M330 232h70" stroke="#9bdbe8"/><path d="M426 232h84" stroke="#5db56a"/>
         <path d="M330 266h40" stroke="#8e6bd9"/>
       </g>
-      <rect x="150" y="156" width="396" height="50" fill="#ff9a4d" opacity=".17"/>
+      <rect class="bug-row" x="150" y="156" width="396" height="50" fill="#ff9a4d" opacity=".17"/>
+      <rect class="fixed-row" x="150" y="156" width="396" height="50" fill="#5db56a" opacity="0"/>
       <path d="M340 181h52" stroke="#9bdbe8" stroke-width="13" stroke-linecap="round"/><path d="M496 181h16" stroke="#f4f3ef" stroke-width="13" stroke-linecap="round"/>
+      <g class="bug">
       <g stroke="#f4f3ef" stroke-width="3.500" stroke-linecap="round" fill="none">
         <path d="M430 166l-7-13M444 163v-14M458 166l7-13M430 196l-7 13M444 199v14M458 196l7 13"/><path d="M420 174c-6-1-10-5-11-11M420 188c-6 1-10 5-11 11"/>
       </g>
       <ellipse cx="446" cy="181" rx="25" ry="18" fill="url(#bug-body)"/><path d="M429 181h42M445 164c5 11 5 23 0 34" stroke="#b34c0f" stroke-width="2.500" fill="none"/>
       <circle cx="423" cy="181" r="12.500" fill="#1b1b1c" stroke="#f4f3ef" stroke-width="2.500"/><circle cx="418.500" cy="177" r="3" fill="#fff"/><circle cx="418.500" cy="185" r="3" fill="#fff"/>
+      </g>
+      {/* Shown by the animation: the bug bursts, and good code takes its place */}
+      <path class="fixed-code" d="M418 181h52" pathLength="1" stroke="#5db56a" stroke-width="13" stroke-linecap="round" opacity="0"/>
+      {burst.map((dot) => <circle class="bug-dot" cx="446" cy="181" r="5" fill={dot.color} opacity="0" style={`--x: ${dot.x}px; --y: ${dot.y}px`}/>)}
       <ellipse cx="160" cy="381" rx="122" ry="10" fill="#1b1b1c" opacity=".13"/>
-      <image href="/assets/duck.webp" x="8" y="104" width="302" height="279"/>
+      <image class="about-duck" href="/assets/duck.webp" x="8" y="104" width="302" height="279"/>
     </svg>
     <div>
       <p class="code">// why a rubber duck?</p>
-      <h2>We, and a rubber duck</h2>
+      <Heading>We, and a rubber duck</Heading>
       <p>In programming, <strong>rubber duck debugging</strong> means explaining your code, line by line, to a rubber duck until the bug shows itself. We work the same way with you: we listen, talk it through, and fix what is not working, whether it is a photo, a video or a website.</p>
+      {!fullPage && <p><a href="/about/">More about how we work</a></p>}
     </div>
   </div>
 </section>

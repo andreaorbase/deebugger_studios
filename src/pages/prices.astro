@@ -1,0 +1,41 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Services from "../components/Services.astro";
+import HowItWorks from "../components/HowItWorks.astro";
+import Questions from "../components/Questions.astro";
+import AskBand from "../components/AskBand.astro";
+import { faq } from "../data/faq";
+import { pesos, services } from "../data/services";
+
+const start = (id: string) => pesos(services.find((s) => s.id === id)!.pesos!);
+const ordering = faq.find((group) => group.id === "ordering")!;
+---
+<Layout
+  title="Photo editing, video editing and website prices | Deebugger Studios"
+  description={`Photo editing starts at ${start("photo-editing")} per photo, video editing at ${start("video-editing")} per video and small business websites at ${start("business-website")}. See a preview before you pay.`}
+>
+  <Services fullPage />
+  <section class="yellow torn">
+    <div class="wrap">
+      <h2>What changes the price</h2>
+      <p class="sub one-line">The prices above are for simple jobs. Your quote depends on the work.</p>
+      <ul class="facts">
+        <li><h3>Photos</h3><p>How many photos you have, and how much each one needs. A color fix is less work than a full retouch.</p></li>
+        <li><h3>Videos</h3><p>How long the video is, how many clips you send, and extras such as captions or audio cleanup.</p></li>
+        <li><h3>Websites and software</h3><p>How many pages you need, and features such as a price picker, a gallery or a booking system.</p></li>
+      </ul>
+    </div>
+  </section>
+  <HowItWorks />
+  <section class="white torn">
+    <div class="wrap">
+      <h2>Ordering and payment</h2>
+      <Questions items={ordering.questions} />
+      <p class="more"><a href="/faq/">See all questions and answers</a></p>
+    </div>
+  </section>
+  <AskBand title="Get your exact price" text="Share your files or describe your idea. A quote is free." />
+  <script>
+    import "../scripts/motion.js";
+  </script>
+</Layout>

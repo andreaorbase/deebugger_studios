@@ -6,6 +6,9 @@ import { services } from "../data/services";
 export function GET() {
   const paths = [
     "",
+    "prices/",
+    "about/",
+    "faq/",
     "projects/",
     ...services.filter((s) => projectsFor(s.id).length > 0).map((s) => `projects/${s.id}/`),
     ...projects.map((p) => `projects/${p.slug}/`),

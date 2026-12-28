@@ -1,12 +1,18 @@
 ---
 // Each service has its own link for Reddit posts, such as /#video-editing
-import { pesos, serviceGroups } from "../data/services";
+import { pesos, quoteLink, serviceGroups } from "../data/services";
+
+interface Props { fullPage?: boolean } // true on the Prices page
+const { fullPage } = Astro.props;
+const Heading = fullPage ? "h1" : "h2";
+// The quote form is on the home page
+const ask = (id: string) => fullPage ? quoteLink(id) : "#send";
 
 const [create, build] = serviceGroups;
 ---
-<section class="white torn" id="services">
-  <div class="wrap">
-    <h2>Services and prices</h2>
+<section class:list={["white", { torn: !fullPage }]} id="services">
+  <div class:list={["wrap", { "page-top": fullPage }]}>
+    <Heading>Services and prices</Heading>
     <div class="price-intro">
       <p class="sub">You always get an exact quote before you pay.</p>
       <button class="currency" id="currency" type="button" role="switch" aria-checked="false" aria-label="Show prices in US dollars"><span>Peso</span><i></i><span>USD</span></button>
@@ -16,7 +22,7 @@ const [create, build] = serviceGroups;
         <h3 class="menu-title">Create</h3>
         <ul class="menu">
           {create.services.map((s) => (
-            <li id={s.id}><a class="js-service" data-service={s.name} href="#send">
+            <li id={s.id}><a class="js-service" data-service={s.name} href={ask(s.id)}>
               <svg class="icon" aria-hidden="true"><use href={`#${s.icon}`}/></svg><strong>{s.name}</strong><span class="price" data-php={s.pesos}>starts at <span class="amount">{pesos(s.pesos!)}</span> <small>{s.unit}</small></span>
               <span class="what">{s.what}</span><span class="go">Get a quote</span></a></li>
           ))}
@@ -34,10 +40,11 @@ const [create, build] = serviceGroups;
             <ul>
               {s.includes?.map((item) => <li>{item}</li>)}
             </ul>
-            <a class="btn js-service" data-service={s.name} href="#send">Get a {s.pesos === null ? "software" : "website"} quote</a>
+            <a class="btn js-service" data-service={s.name} href={ask(s.id)}>Get a {s.pesos === null ? "software" : "website"} quote</a>
           </div>
         ))}
       </div>
     </div>
+    {!fullPage && <p class="more"><a href="/prices/">What changes the price, and how to pay</a></p>}
   </div>
 </section>
