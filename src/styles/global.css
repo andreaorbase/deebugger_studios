@@ -205,6 +205,12 @@ h3 { font-size: 20px; font-weight: 700; line-height: 1.3; }
   .menu .go { margin-top: 4px; text-align: left; }
   .menu .price small { display: block; line-height: 1.2; }
 }
+/* In a very narrow column the price also goes under the name */
+@container (max-width: 380px) {
+  .menu a .icon { grid-row: span 4; }
+  .menu a .price { grid-column: 2 / -1; text-align: left; }
+  .menu .price small { display: inline; }
+}
 .menu li:target, .offer:target { background: var(--cream); box-shadow: 0 0 0 14px var(--cream); border-color: transparent; }
 .offer { padding: 20px 0; }
 .offer-top { display: flex; align-items: center; gap: 18px; font-size: 19px; }
@@ -399,7 +405,7 @@ h3 { font-size: 20px; font-weight: 700; line-height: 1.3; }
   .reviews figcaption { margin: 22px 0 0 18px; font-size: 15px; line-height: 1.45; text-wrap: balance; }
 }
 /* Narrow website offer: the price goes under the name */
-@media (min-width: 620px) and (max-width: 860px) {
+@media (min-width: 620px) and (max-width: 1080px), (max-width: 440px) {
   .offer-top { display: grid; grid-template-columns: auto 1fr; gap: 0 14px; }
   .offer-top .icon { grid-row: span 2; }
   .offer-top .price { margin-left: 0; text-align: left; }

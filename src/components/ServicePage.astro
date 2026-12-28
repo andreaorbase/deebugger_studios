@@ -8,7 +8,7 @@ import { pesos, quoteLink, type Service } from "../data/services";
 interface Props { service: Service }
 const { service } = Astro.props;
 const items = projectsFor(service.id);
-const price = service.pesos === null ? "Ask for a quote" : `From ${pesos(service.pesos)} ${service.unit ?? ""}`.trim();
+const price = service.pesos === null ? "Ask for a quote" : `Starts at ${pesos(service.pesos)} ${service.unit ?? ""}`.trim();
 ---
 <Layout title={`${service.name} | Deebugger Studios`} description={`${service.name} by Deebugger Studios: ${service.what}. ${price}.`} hideFromSearch={items.length === 0}>
   <section class="black">
