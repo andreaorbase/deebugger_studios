@@ -21,7 +21,7 @@ export const services: Service[] = [
     icon: "i-photo",
     pesos: 150,
     unit: "per photo",
-    what: "Retouching, color correction, background removal",
+    what: "Retouching, color correction, background removal, fixing AI edits",
   },
   {
     id: "video-editing",

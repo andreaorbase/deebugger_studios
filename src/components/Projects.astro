@@ -1,21 +1,12 @@
 ---
-import BeforeAfter from "./BeforeAfter.astro";
-import { projects } from "../data/projects";
-
-const picked = projects.filter((p) => p.onHomePage && p.pairs?.length).slice(0, 3);
+import ProjectGrid from "./ProjectGrid.astro";
+import { homeProjects } from "../data/projects";
 ---
 <section class="black" id="projects">
   <div class="wrap wrap-after-hero">
     <h2>Our projects</h2>
-    <p class="sub">Drag each picture to compare before and after.</p>
-    <div class="ba-grid">
-      {picked.map((p) => (
-        <figure>
-          <BeforeAfter {...p.pairs![0]} title={p.title} />
-          <figcaption><a href={`/projects/${p.slug}/`}>{p.title}</a></figcaption>
-        </figure>
-      ))}
-    </div>
+    <p class="sub">Photos, designs, websites and apps. Drag the before and after pictures to compare them.</p>
+    <ProjectGrid items={homeProjects} />
     <p class="see-all"><a class="btn btn-lg" href="/projects/">See all projects</a></p>
   </div>
 </section>

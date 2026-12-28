@@ -7,12 +7,30 @@ import Services from "../components/Services.astro";
 import HowItWorks from "../components/HowItWorks.astro";
 import About from "../components/About.astro";
 import QuoteForm from "../components/QuoteForm.astro";
+import { SITE_URL } from "../config";
+import { services } from "../data/services";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Deebugger Studios",
+  url: SITE_URL,
+  image: new URL("assets/link-preview.jpg", SITE_URL).href,
+  description: "Photo and video editing, small business websites and custom software, for clients in the Philippines and worldwide.",
+  areaServed: ["Philippines", "Worldwide"],
+  makesOffer: services.map((s) => ({
+    "@type": "Offer",
+    itemOffered: { "@type": "Service", name: s.name, description: s.what },
+    ...(s.pesos !== null && { priceSpecification: { "@type": "PriceSpecification", minPrice: s.pesos, priceCurrency: "PHP" } }),
+  })),
+};
 ---
 <Layout
   title="Deebugger Studios | Photo, Video and Websites"
   description="Deebugger Studios: we edit photos and videos and build small business websites."
   shareTitle="We make your work look its best."
   shareDescription="Photo and video editing, and websites for small businesses."
+  schema={schema}
 >
   <Hero />
   <Projects />

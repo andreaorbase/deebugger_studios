@@ -1,0 +1,13 @@
+---
+import type { Question } from "../data/faq";
+
+interface Props { items: Question[] }
+---
+<div class="questions">
+  {Astro.props.items.map((item) => (
+    <details>
+      <summary><h3>{item.q}</h3></summary>
+      <p>{item.a}{item.link && <Fragment>{" "}<a href={item.link.url}>{item.link.text}</a></Fragment>}</p>
+    </details>
+  ))}
+</div>

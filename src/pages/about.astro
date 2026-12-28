@@ -1,0 +1,40 @@
+---
+import Layout from "../layouts/Layout.astro";
+import About from "../components/About.astro";
+import Tools from "../components/Tools.astro";
+import AskBand from "../components/AskBand.astro";
+---
+<Layout
+  title="About us | Deebugger Studios"
+  description="Deebugger Studios edits photos and videos, fixes bad AI edits by hand in Photoshop, and builds websites for clients in the Philippines and worldwide."
+>
+  <About fullPage />
+  <section class="yellow torn">
+    <div class="wrap">
+      <h2>What you can expect</h2>
+      <ul class="facts">
+        <li><h3>You see it before you pay</h3><p>We send a preview first. You pay only if you like it.</p></li>
+        <li><h3>Edits in less than 24 hours</h3><p>Or sooner if it is urgent. For websites, we agree on a date before we start.</p></li>
+        <li><h3>Edits that look real</h3><p>We keep skin and fabric texture. <a href="/projects/shirt-crease-cleanup/">See a shirt with its creases removed</a>.</p></li>
+        <li><h3>Small revisions are free</h3><p>Look at the preview and tell us what to change.</p></li>
+        <li><h3>One place for media and code</h3><p>We can edit your product photos and also build the website that shows them.</p></li>
+        <li><h3>We work online</h3><p>Our clients are in the Philippines and worldwide. You can pay by PayPal, GCash, Maya, GoTyme or bank transfer.</p></li>
+      </ul>
+    </div>
+  </section>
+  <section class="white torn" id="ai-edits">
+    <div class="wrap ai-fix">
+      <h2>Did AI spoil your photo? We fix it by hand.</h2>
+      <div>
+        <p>AI tools are quick, but they can turn skin into plastic, change a face or redraw details that were fine. We open the photo in Photoshop and debug it, one problem at a time.</p>
+        <p>Send us the AI version, and the original if you have it. For one client, AI tools kept changing their drawings, so we turned the drawings into a logo ourselves.</p>
+        <p><a href="/projects/hand-drawing-turned-into-a-logo/">See the hand-drawn cat and dog logo</a></p>
+      </div>
+    </div>
+  </section>
+  <section class="black torn"><div class="wrap"><Tools /></div></section>
+  <AskBand title="Tell us what is not working" text="A photo, a video or a website. We will listen, then send you a price." />
+  <script>
+    import "../scripts/motion.js";
+  </script>
+</Layout>

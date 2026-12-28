@@ -25,6 +25,8 @@ The `index.html` file in the project folder is not the site. It sends visitors f
 | Reviews and payment proof | `src/data/reviews.ts` |
 | Projects | `src/data/projects.ts`, with pictures in `public/assets/projects` |
 | Services and prices | `src/data/services.ts` |
+| Questions and answers | `src/data/faq.ts` |
+| Prices, About and FAQ pages | the matching file in `src/pages` |
 | Site address, message links, dollar rate, form address | `src/config.ts` |
 | Chat answers | `src/scripts/chat.js` |
 | Other text on the page | the matching file in `src/components` |
@@ -47,7 +49,7 @@ One block can have these optional parts:
 | `pictures` | Other pictures. If there is a video, the first one is its cover. |
 | `video` | A YouTube link, such as `{ youtube: "https://youtu.be/..." }`. Add `vertical: true` for Reels and Shorts. |
 | `searchText` | The text under the title in Google, up to 155 characters. |
-| `onHomePage` | Shows the project on the home page. It needs a pair, and the page has room for three. |
+| `homeSpot` | The place of the project on the home page, from 1 to 6. To feature a new project, move the number from an old one. |
 | `review` | The name of the client in `src/data/reviews.ts`. |
 
 This repository is public. Do not put passwords, API keys or private client details in it.

@@ -1,0 +1,12 @@
+---
+// The last section of the Prices, About and FAQ pages
+interface Props { title: string; text: string }
+const { title, text } = Astro.props;
+---
+<section class="green torn">
+  <div class="wrap ask-band">
+    <h2>{title}</h2>
+    <p>{text}</p>
+    <a class="btn btn-lg js-quote" href="/#send">Get a quote in 1 minute</a>
+  </div>
+</section>

@@ -12,8 +12,9 @@ interface Props {
   shareTitle?: string; // for link previews, if they need other words
   shareDescription?: string;
   hideFromSearch?: boolean;
+  schema?: object; // facts about the page for search engines and AI tools, from schema.org
 }
-const { title, description, shareTitle = title, shareDescription = description, hideFromSearch } = Astro.props;
+const { title, description, shareTitle = title, shareDescription = description, hideFromSearch, schema } = Astro.props;
 const address = new URL(Astro.url.pathname, SITE_URL).href;
 ---
 <!DOCTYPE html>
@@ -34,6 +35,7 @@ const address = new URL(Astro.url.pathname, SITE_URL).href;
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Yellow rubber duck in an editing window, with the Deebugger Studios name and tagline">
   <meta name="twitter:card" content="summary_large_image">
+  {schema && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema).replace(/</g, "\\u003c")} />}
   {/* Here and not in global.css, because the browser needs it before the page first shows */}
   <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <link rel="icon" href="/assets/favicon.png" type="image/png">
