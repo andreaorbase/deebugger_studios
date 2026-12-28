@@ -1,5 +1,5 @@
-// Prepared answers for now. To add AI later, replace getReply().
-// It already returns a Promise.
+// Typed questions go to the AI in worker/index.ts. The buttons use the prepared answers below,
+// and so does a typed question when the AI is off, busy or not reachable.
 import { priceOf } from "./prices.js";
 
 var QUICK = [
@@ -50,14 +50,33 @@ function matchKey(text) {
   return "fallback";
 }
 
-// Hook for the future AI quote. Input: { key, text, history }.
+function preparedReply(key) {
+  return (REPLIES[key] || REPLIES.fallback).replace(/\{([a-z-]+)\}/g, function (_, id) { return priceOf(id); });
+}
+
+function askAI(history) {
+  var messages = history.slice(-11).map(function (m) {
+    return { role: m.role === "user" ? "user" : "assistant", content: m.text };
+  });
+  while (messages[0].role !== "user") messages.shift(); // the API needs a visitor message first
+  return fetch("/api/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ messages: messages }),
+    signal: AbortSignal.timeout(25000)
+  }).then(function (res) {
+    if (!res.ok) throw new Error("Chat error " + res.status);
+    return res.json();
+  }).then(function (data) { return data.reply; });
+}
+
+// Input: { key, text, history }. The key is set only for the buttons.
 function getReply(input) {
-  var key = input.key || matchKey(input.text);
+  if (!input.key) {
+    return askAI(input.history).catch(function () { return preparedReply(matchKey(input.text)); });
+  }
   return new Promise(function (resolve) {
-    setTimeout(function () { 
-      var reply = REPLIES[key] || REPLIES.fallback;
-      resolve(reply.replace(/\{([a-z-]+)\}/g, function (_, id) { return priceOf(id); }));
-    }, 550);
+    setTimeout(function () { resolve(preparedReply(input.key)); }, 550);
   });
 }
 

@@ -18,6 +18,22 @@ Each change to `main` publishes the site to Cloudflare through `.github/workflow
 
 The `index.html` file in the project folder is not the site. It sends visitors from the old GitHub Pages address to the new one. If the site address changes, update it there and in `src/config.ts`.
 
+## AI chat
+
+An AI answers the questions that visitors type in the chat box. It reads the prices, the FAQ and the projects from `src/data`, so it needs no separate update. The buttons in the chat box use prepared answers and no AI.
+
+The AI is Gemma 4, an open model from Google that runs on Cloudflare Workers AI. It needs no API key. Cloudflare gives 10,000 free units ("Neurons") a day, which is enough for about 300 typed questions. After that, the chat box shows prepared answers until the limit resets at 8:00 AM Philippine time.
+
+Keep the Cloudflare account on the Workers Free plan. On the Workers Paid plan, Cloudflare charges for use above the free amount.
+
+`npm run dev` shows prepared answers only. To try the AI on your computer:
+
+1. Run `npx wrangler login` and sign in to Cloudflare.
+2. Run `npm run build`.
+3. Run `npx wrangler dev`. Your questions count toward the daily amount.
+
+To turn the AI off, remove the `ai` line from `wrangler.jsonc` and publish the site.
+
 ## Change the content
 
 | To change | Edit |
@@ -28,7 +44,8 @@ The `index.html` file in the project folder is not the site. It sends visitors f
 | Questions and answers | `src/data/faq.ts` |
 | Prices, About and FAQ pages | the matching file in `src/pages` |
 | Site address, message links, dollar rate, form address | `src/config.ts` |
-| Chat answers | `src/scripts/chat.js` |
+| Prepared chat answers | `src/scripts/chat.js` |
+| Instructions for the AI chat | `worker/prompt.ts` |
 | Other text on the page | the matching file in `src/components` |
 
 ### Add a project
