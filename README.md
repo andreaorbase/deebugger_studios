@@ -18,6 +18,24 @@ Each change to `main` publishes the site to Cloudflare through `.github/workflow
 
 The `index.html` file in the project folder is not the site. It sends visitors from the old GitHub Pages address to the new one. If the site address changes, update it there and in `src/config.ts`.
 
+## AI chat
+
+Claude answers the questions that visitors type in the chat box. It reads the prices, the FAQ and the projects from `src/data`, so it needs no separate update. The buttons in the chat box use prepared answers, which cost nothing. If the AI does not answer, the chat box shows a prepared answer.
+
+The chat needs an API key from the [Claude Console](https://platform.claude.com). To turn it on:
+
+1. In the Claude Console, make a workspace for the site and give it a monthly spending limit.
+2. Create an API key in that workspace.
+3. Run `npx wrangler secret put ANTHROPIC_API_KEY` in the project folder, and paste the key when it asks. You need access to the Cloudflare account.
+
+To turn the AI off, run `npx wrangler secret delete ANTHROPIC_API_KEY`.
+
+`npm run dev` shows prepared answers only. To try the AI on your computer:
+
+1. Put `ANTHROPIC_API_KEY=your-key` in a file named `.env`. Git ignores this file.
+2. Run `npm run build`.
+3. Run `npx wrangler dev`.
+
 ## Change the content
 
 | To change | Edit |
@@ -28,7 +46,8 @@ The `index.html` file in the project folder is not the site. It sends visitors f
 | Questions and answers | `src/data/faq.ts` |
 | Prices, About and FAQ pages | the matching file in `src/pages` |
 | Site address, message links, dollar rate, form address | `src/config.ts` |
-| Chat answers | `src/scripts/chat.js` |
+| Prepared chat answers | `src/scripts/chat.js` |
+| Instructions for the AI chat | `worker/prompt.ts` |
 | Other text on the page | the matching file in `src/components` |
 
 ### Add a project
