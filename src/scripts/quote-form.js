@@ -2,23 +2,6 @@ import { CONFIG } from "../config";
 
 var form = document.getElementById("drop-form");
 var status = document.getElementById("form-status");
-var drop = document.getElementById("drop");
-var fileInput = document.getElementById("file-input");
-var fileNames = document.getElementById("file-names");
-
-function showFiles() {
-  var n = fileInput.files.length;
-  fileNames.textContent = n === 0 ? "Drop files here or click to upload"
-    : n === 1 ? fileInput.files[0].name
-    : n + " files selected";
-}
-fileInput.addEventListener("change", showFiles);
-["dragenter", "dragover"].forEach(function (ev) {
-  drop.addEventListener(ev, function () { drop.classList.add("is-over"); });
-});
-["dragleave", "drop"].forEach(function (ev) {
-  drop.addEventListener(ev, function () { drop.classList.remove("is-over"); });
-});
 
 form.addEventListener("submit", function (e) {
   e.preventDefault();
@@ -37,7 +20,7 @@ form.addEventListener("submit", function (e) {
     return;
   }
   if (!CONFIG.formEndpoint) {
-    status.textContent = "Thanks! Online sending is not switched on yet, so please DM us your files for now.";
+    status.textContent = "Thanks! Online sending is not switched on yet, so please DM us for now.";
     status.classList.add("err");
     return;
   }
@@ -46,7 +29,6 @@ form.addEventListener("submit", function (e) {
     .then(function (r) {
       if (!r.ok) throw new Error(r.status);
       form.reset();
-      showFiles();
       status.textContent = "Got it! We will email you a quote soon.";
       status.classList.add("ok");
     })

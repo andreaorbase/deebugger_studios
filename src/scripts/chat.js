@@ -17,12 +17,12 @@ var REPLIES = {
   build: "Yes! We build small business websites from {business-website}. Describe yours in the form below for a quote. If you need something else, like an app, tell us there and we will let you know if we can take it.",
   price: "Starting prices:\n- Photo editing from {photo-editing} per photo\n- Video editing from {video-editing} per video\n- Multimedia from {multimedia-editing} per project\n- Small business website from {business-website}\nSend your files with the form below for an exact quote.",
   time: "Photo and video edits take less than 24 hours, or sooner if it is urgent. Tell us your deadline in the form. Websites get a timeline we agree on before we start.",
-  files: "Use the Get a quote form on this page. Upload files or paste a Google Drive or Dropbox link.",
+  files: "Use the Get a quote form on this page. Paste a link to your files from Google Drive, Dropbox or anywhere else.",
   payment: "We accept PayPal, GCash and bank transfer. We show you a preview first. If you like it, you pay, then we send the final files.",
   revisions: "Small revisions are free. Just tell us what to change.",
   human: "Sure. Leave your email in the form below, or message us on Reddit, Messenger, Instagram or Discord, and one of us will reply directly.",
   thanks: "You're welcome! Anything else?",
-  fallback: "Thanks for your message. For an exact quote, send your files with the form below and we will reply soon."
+  fallback: "Thanks for your message. For an exact quote, send us the details with the form below and we will reply soon."
 };
 
 var RULES = [
