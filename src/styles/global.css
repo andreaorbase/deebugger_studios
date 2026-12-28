@@ -234,9 +234,6 @@ h3 { font-size: 20px; font-weight: 700; line-height: 1.3; }
 .field textarea { resize: vertical; }
 .field .is-invalid { border-color: #b4472b !important; box-shadow: 0 0 0 1px #b4472b; }
 ::placeholder { color: #6d6c68; opacity: 1; }
-.form-status:empty { display: none; }
-.form-status.ok { color: #2a6b34; }
-.form-status.err { color: #a03c22; }
 
 /* Footer */
 .footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; padding-top: 44px; padding-bottom: 88px; }
@@ -260,8 +257,18 @@ h3 { font-size: 20px; font-weight: 700; line-height: 1.3; }
 .chat-form input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid #8b8a85; border-radius: 8px; background: #fff; color: inherit; font: 400 16px var(--text); }
 .chat-form button { padding: 10px 16px; border: 0; border-radius: 8px; background: var(--black); color: #fff; font: 700 15px var(--text); cursor: pointer; }
 
-.toast { position: fixed; left: 50%; bottom: 84px; z-index: 40; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 40px); padding: 12px 18px; border-radius: 8px; background: #fff; color: var(--black); border: 1px solid #c9c7c0; font-size: 15px; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+.toast { position: fixed; left: 50%; bottom: 84px; z-index: 40; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 40px); padding: 12px 18px; border-radius: 8px; background: #fff; color: var(--black); border: 1px solid #c9c7c0; box-shadow: 0 6px 18px rgba(0, 0, 0, .2); font-size: 15px; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
 .toast.show { opacity: 1; visibility: visible; }
+/* Form messages are larger and filled, so people see the result of a send */
+.toast.busy, .toast.ok, .toast.err { display: flex; align-items: center; gap: 12px; padding: 16px 24px; border: 2px solid #fff; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, .4); font-size: 18px; font-weight: 700; line-height: 1.35; }
+.toast.ok { background: #2a6b34; color: #fff; }
+.toast.err { background: #a03c22; color: #fff; }
+.toast.busy { border-color: var(--black); }
+.toast.ok::before, .toast.err::before { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #fff; font-size: 18px; line-height: 1; }
+.toast.ok::before { content: "✓" / ""; color: #2a6b34; }
+.toast.err::before { content: "!" / ""; color: #a03c22; }
+.toast.ok.show, .toast.err.show { animation: toast-in .3s ease-out; }
+@keyframes toast-in { from { transform: translate(-50%, 24px); } }
 
 /* Wide screens: the message links sit beside the quote button, with the label above the icons */
 @media (min-width: 1140px) {
@@ -375,5 +382,5 @@ h3 { font-size: 20px; font-weight: 700; line-height: 1.3; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  * { transition: none !important; }
+  * { transition: none !important; animation: none !important; }
 }

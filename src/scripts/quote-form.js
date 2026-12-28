@@ -1,39 +1,40 @@
 import { CONFIG } from "../config";
+import { toast } from "./toast.js";
 
 var form = document.getElementById("drop-form");
-var status = document.getElementById("form-status");
+var sending = false;
 
 form.addEventListener("submit", function (e) {
   e.preventDefault();
+  if (sending) return;
   var email = form.elements.email;
   var details = form.elements.details;
-  var bad = false;
+  var bad = null; // the first field that needs a fix
   [email, details].forEach(function (el) {
     var ok = el.value.trim() !== "" && el.checkValidity();
     el.classList.toggle("is-invalid", !ok);
-    if (!ok) bad = true;
+    el.setAttribute("aria-invalid", String(!ok));
+    if (!ok && !bad) bad = el;
   });
-  status.className = "form-status";
   if (bad) {
-    status.textContent = "Please add your email and what you want done.";
-    status.classList.add("err");
+    bad.focus();
+    toast("Please add your email and what you want done.", "err", 6000);
     return;
   }
   if (!CONFIG.formEndpoint) {
-    status.textContent = "Thanks! Online sending is not switched on yet, so please DM us for now.";
-    status.classList.add("err");
+    toast("Thanks! Online sending is not switched on yet, so please DM us for now.", "err", 6000);
     return;
   }
-  status.textContent = "Sending...";
+  toast("Sending...", "busy", 0);
+  sending = true;
   fetch(CONFIG.formEndpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
     .then(function (r) {
       if (!r.ok) throw new Error(r.status);
       form.reset();
-      status.textContent = "Got it! We will email you a quote soon.";
-      status.classList.add("ok");
+      toast("Got it! We will email you a quote soon.", "ok", 6000);
     })
     .catch(function () {
-      status.textContent = "Something went wrong. Please try again or DM us.";
-      status.classList.add("err");
-    });
+      toast("Something went wrong. Please try again or DM us.", "err", 6000);
+    })
+    .finally(function () { sending = false; });
 });
