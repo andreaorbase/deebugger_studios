@@ -1,0 +1,29 @@
+---
+import BeforeAfter from "./BeforeAfter.astro";
+import type { Project } from "../data/projects";
+import { services } from "../data/services";
+
+const FIRST = 12; // how many show before "Show more"
+interface Props { items: Project[] }
+const cards = Astro.props.items.map((p) => ({ ...p, service: services.find((s) => s.id === p.service)! }));
+---
+<ul class="project-grid">
+  {cards.map((p, i) => (
+    <li class:list={{ "is-wide": p.service.group === "Build" }} hidden={i >= FIRST}>
+      {p.pairs?.length ? (
+        <BeforeAfter {...p.pairs[0]} title={p.title} class="project-shot" />
+      ) : (
+        <a class="project-shot is-plain" href={`/projects/${p.slug}/`} tabindex="-1" aria-hidden="true">
+          <img {...p.pictures![0]} alt="" loading="lazy">
+          {p.video && <span class="play"></span>}
+        </a>
+      )}
+      <a class="project-info" href={`/projects/${p.slug}/`}>
+        <strong>{p.title}</strong>
+        <span class="project-service">{p.service.name}</span>
+        <span class="project-view">View project</span>
+      </a>
+    </li>
+  ))}
+</ul>
+{cards.length > FIRST && <p class="see-all"><button class="btn btn-lg" id="show-more" type="button">Show more</button></p>}

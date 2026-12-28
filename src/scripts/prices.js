@@ -1,5 +1,6 @@
 // Prices are set in pesos in src/data/services.ts and shown in dollars on request
 import { CONFIG } from "../config";
+import { services } from "../data/services";
 
 var currency = "php";
 var currencyBtn = document.getElementById("currency");
@@ -12,16 +13,19 @@ function money(pesos) {
     : "$" + dollars(pesos / CONFIG.pesosPerDollar);
 }
 export function priceOf(id) {
-  return money(Number(document.querySelector("#" + id + " .price").getAttribute("data-php")));
+  return money(services.find(function (s) { return s.id === id; }).pesos);
 }
 function showPrices() {
-  document.querySelectorAll(".price").forEach(function (el) {
+  document.querySelectorAll(".price[data-php]").forEach(function (el) {
     el.querySelector(".amount").textContent = money(Number(el.getAttribute("data-php")));
   });
   currencyBtn.setAttribute("aria-checked", String(currency === "usd"));
 }
-currencyBtn.addEventListener("click", function () {
-  currency = currency === "php" ? "usd" : "php";
+// Only the home page has the switch. The chat uses priceOf() on every page.
+if (currencyBtn) {
+  currencyBtn.addEventListener("click", function () {
+    currency = currency === "php" ? "usd" : "php";
+    showPrices();
+  });
   showPrices();
-});
-showPrices();
+}

@@ -1,0 +1,16 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ServiceNav from "../../components/ServiceNav.astro";
+import ProjectGrid from "../../components/ProjectGrid.astro";
+import { projects } from "../../data/projects";
+---
+<Layout title="Our projects | Deebugger Studios" description="Photo editing, video editing, websites and custom software by Deebugger Studios. Compare before and after, and ask for a quote.">
+  <section class="black">
+    <div class="wrap projects-page">
+      <h1>Our projects</h1>
+      <p class="sub">Pick a service to see what we can do for you.</p>
+      <ServiceNav />
+      <ProjectGrid items={projects} />
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,18 @@
+---
+import { serviceGroups } from "../data/services";
+
+// The id of the open service. Leave it out on the page with all projects.
+interface Props { current?: string }
+const { current } = Astro.props;
+---
+<nav class="service-nav" aria-label="Services">
+  <div><a class="pill" href="/projects/" aria-current={current ? undefined : "page"}>All</a></div>
+  {serviceGroups.map((group) => (
+    <div>
+      <span class="service-group">{group.name}</span>
+      {group.services.map((s) => (
+        <a class="pill" href={`/projects/${s.id}/`} aria-current={current === s.id ? "page" : undefined}>{s.shortName}</a>
+      ))}
+    </div>
+  ))}
+</nav>
