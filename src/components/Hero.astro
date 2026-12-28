@@ -1,0 +1,28 @@
+---
+// The animation is src/scripts/duck-animation.js, with pictures in public/assets/hero.
+// The still duck shows until it loads.
+const channels = ["Reddit", "Messenger", "Instagram", "Discord"];
+---
+<section class="black">
+  <div class="wrap hero">
+    <div>
+      <h1>We make your work <span class="hl">look its best.</span></h1>
+      <p class="lede">We edit your photos and videos in less than 24 hours, and build websites for small businesses.</p>
+      <div class="hero-actions">
+        <a class="btn btn-lg js-quote" href="#send">Get a quote in 1 minute</a>
+        <div class="dm-links">
+          <span id="dm-label">or message us</span>
+          <ul aria-labelledby="dm-label">
+            {channels.map((name) => (
+              <li><a class="js-dm" data-dm={name.toLowerCase()} href="#send" aria-label={name} title={name}><svg aria-hidden="true"><use href={`#i-${name.toLowerCase()}`}/></svg></a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+    <button class="stage" type="button" aria-label="Pause the duck animation">
+      <img src="/assets/duck.webp" alt="" width="900" height="830">
+      <canvas id="duck-animation" width="1326" height="1190" aria-hidden="true"></canvas>
+    </button>
+  </div>
+</section>

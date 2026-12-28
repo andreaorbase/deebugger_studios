@@ -1,0 +1,46 @@
+---
+import { services } from "../data/services";
+---
+<section class="green torn" id="send">
+  <div class="wrap send">
+    <div>
+      <h2>Get a quote</h2>
+      <p class="sub">Send your files or describe your idea. No account needed. We reply with a price, usually within a few minutes.</p>
+      <p class="dm-title">Prefer to message us?</p>
+      <ul class="dm-list">
+        <li><a class="js-dm" data-dm="reddit" href="#send"><svg aria-hidden="true"><use href="#i-reddit"/></svg>Reddit</a></li>
+        <li><a class="js-dm" data-dm="messenger" href="#send"><svg aria-hidden="true"><use href="#i-messenger"/></svg>Messenger</a></li>
+        <li><a class="js-dm" data-dm="instagram" href="#send"><svg aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a></li>
+        <li><a class="js-dm" data-dm="discord" href="#send"><svg aria-hidden="true"><use href="#i-discord"/></svg>Discord</a></li>
+      </ul>
+    </div>
+
+    <form class="drop-form white" id="drop-form" enctype="multipart/form-data" novalidate>
+      <label class="field">
+        <span>Your email</span>
+        <input type="email" name="email" required placeholder="you@email.com" autocomplete="email">
+      </label>
+      <label class="field">
+        <span>Service</span>
+        <select name="service" id="service-select">
+          {services.map((s) => <option>{s.name}</option>)}
+          <option>Not sure yet</option>
+        </select>
+      </label>
+      <div class="field">
+        <span>Your files <small>(optional)</small></span>
+        <label class="drop" id="drop">
+          <input type="file" name="files" id="file-input" aria-label="Upload files" multiple>
+          <span id="file-names">Drop files here or click to upload</span>
+        </label>
+        <input type="url" name="link" aria-label="Google Drive or Dropbox link" placeholder="or paste a Google Drive or Dropbox link">
+      </div>
+      <label class="field">
+        <span>What do you want done?</span>
+        <textarea name="details" rows="4" required placeholder="Example: color correct 20 photos, or a one-page website for my cafe"></textarea>
+      </label>
+      <button class="btn btn-lg" type="submit">Send for a quote</button>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,37 @@
+---
+// Each service has its own link for Reddit posts, such as /#video-editing
+import { editing, website } from "../data/services";
+
+const pesos = (n: number) => "₱" + n.toLocaleString("en-US");
+---
+<section class="white torn" id="services">
+  <div class="wrap">
+    <h2>Services and prices</h2>
+    <div class="price-intro">
+      <p class="sub">You always get an exact quote before you pay.</p>
+      <button class="currency" id="currency" type="button" role="switch" aria-checked="false" aria-label="Show prices in US dollars"><span>Peso</span><i></i><span>USD</span></button>
+    </div>
+    <div class="menus">
+      <div>
+        <h3 class="menu-title">Create</h3>
+        <ul class="menu">
+          {editing.map((s) => (
+            <li id={s.id}><a class="js-service" data-service={s.name} href="#send">
+              <svg class="icon" aria-hidden="true"><use href={`#${s.icon}`}/></svg><strong>{s.name}</strong><span class="price" data-php={s.pesos}>from <span class="amount">{pesos(s.pesos)}</span> <small>{s.unit}</small></span>
+              <span class="what">{s.what}</span><span class="go">Get a quote</span></a></li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 class="menu-title">Build <span class="booking">Now booking</span></h3>
+        <div class="offer" id={website.id}>
+          <div class="offer-top"><svg class="icon" aria-hidden="true"><use href={`#${website.icon}`}/></svg><strong>{website.name}</strong><span class="price" data-php={website.pesos}>from <span class="amount">{pesos(website.pesos)}</span></span></div>
+          <ul>
+            {website.includes.map((item) => <li>{item}</li>)}
+          </ul>
+          <a class="btn js-service" data-service={website.name} href="#send">Get a website quote</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
