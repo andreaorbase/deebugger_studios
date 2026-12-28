@@ -14,7 +14,7 @@ const answers = faq.flatMap((group) => group.questions.map((item) => `Q: ${item.
 const projectList = projects.map((p) =>
   `- ${p.title} (${services.find((s) => s.id === p.service)!.name}): ${p.needed} ${p.result}`);
 
-// Keep this text the same for every visitor. Claude then reads it from a cache, which costs less.
+// Each question sends all of this text, so a longer text means fewer free answers a day.
 export const SYSTEM_PROMPT = `You answer visitors in the chat box on the website of Deebugger Studios, a small studio that edits photos and videos and builds websites and software. Visitors want to know what the studio does, what it costs and how to order.
 
 How to answer:

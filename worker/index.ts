@@ -1,15 +1,24 @@
 // The server code of the site. It answers /api/chat, and Cloudflare serves every other address from dist.
-// The API key stays here as a Cloudflare secret, so visitors never see it.
-import Anthropic from "@anthropic-ai/sdk";
+// The AI is Cloudflare Workers AI, which is free up to a daily amount and needs no API key.
 import { SYSTEM_PROMPT } from "./prompt";
+
+interface Message {
+  role: "user" | "assistant" | "system";
+  content: string;
+}
+
+interface AIResponse {
+  choices?: { message?: { content?: string | null }; finish_reason?: string }[];
+}
 
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
   CHAT_LIMIT: { limit(options: { key: string }): Promise<{ success: boolean }> };
-  ANTHROPIC_API_KEY?: string;
+  AI?: { run(model: string, input: object): Promise<AIResponse> };
 }
 
-const MODEL = "claude-haiku-5-5";
+// Some models need a paid plan. Before you change this, read the Workers AI pricing page.
+const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const MAX_BODY = 20_000; // characters
 const MAX_MESSAGES = 11;
 const MAX_TEXT = { user: 500, assistant: 3000 }; // the chat box also stops at 500
@@ -17,7 +26,7 @@ const MAX_TEXT = { user: 500, assistant: 3000 }; // the chat box also stops at 5
 const fail = (status: number, error: string) => Response.json({ error }, { status });
 
 // Returns null if the request does not look like one from our chat box
-function readMessages(body: string): Anthropic.MessageParam[] | null {
+function readMessages(body: string): Message[] | null {
   let data: unknown;
   try {
     data = JSON.parse(body);
@@ -26,7 +35,7 @@ function readMessages(body: string): Anthropic.MessageParam[] | null {
   }
   const list = (data as { messages?: unknown } | null)?.messages;
   if (!Array.isArray(list) || list.length === 0 || list.length > MAX_MESSAGES) return null;
-  const messages: Anthropic.MessageParam[] = [];
+  const messages: Message[] = [];
   for (const item of list) {
     const role: unknown = item?.role;
     const content: unknown = item?.content;
@@ -47,32 +56,27 @@ async function chat(request: Request, env: Env): Promise<Response> {
   const body = await request.text();
   const messages = body.length > MAX_BODY ? null : readMessages(body);
   if (!messages) return fail(400, "Bad message");
-  if (!env.ANTHROPIC_API_KEY) return fail(503, "The AI chat is off");
+  if (!env.AI) return fail(503, "The AI chat is off");
 
-  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, timeout: 10_000, maxRetries: 1 });
   try {
-    const response = await client.messages.create({
-      model: MODEL,
-      max_tokens: 800,
-      // Short answers from known facts do not need thinking, and visitors wait less
-      thinking: { type: "disabled" },
-      output_config: { effort: "low" },
-      system: [{ type: "text", text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" } }],
-      messages,
+    const response = await env.AI.run(MODEL, {
+      messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
+      max_completion_tokens: 800,
+      // Short answers from known facts do not need thinking, which would use up the free amount faster
+      chat_template_kwargs: { enable_thinking: false },
     });
-    const reply = response.content.map((block) => (block.type === "text" ? block.text : "")).join("").trim();
-    // A refusal or a cut-off answer is not useful, so the page shows a prepared answer instead
-    if (response.stop_reason !== "end_turn" || !reply) {
-      console.error("No usable answer:", response.stop_reason);
+    const choice = response.choices?.[0];
+    const reply = choice?.message?.content?.trim();
+    // A cut-off answer is not useful, so the page shows a prepared answer instead
+    if (!reply || choice?.finish_reason !== "stop") {
+      console.error("No usable answer:", choice?.finish_reason);
       return fail(502, "No answer");
     }
     return Response.json({ reply });
   } catch (error) {
-    // Log the kind of error only, never what the visitor wrote
-    if (error instanceof Anthropic.AuthenticationError) console.error("Claude did not accept the API key");
-    else if (error instanceof Anthropic.RateLimitError) console.error("Claude rate or spending limit reached");
-    else if (error instanceof Anthropic.APIError) console.error("Claude API error:", error.status);
-    else console.error("Chat failed:", error instanceof Error ? error.name : "unknown");
+    // This also happens when the free amount for the day is used up.
+    // The error comes from Cloudflare and does not hold what the visitor wrote.
+    console.error("AI error:", error instanceof Error ? error.message : "unknown");
     return fail(502, "No answer");
   }
 }

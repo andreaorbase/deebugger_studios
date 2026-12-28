@@ -9,6 +9,8 @@
   "ratelimits": [
     { "name": "CHAT_LIMIT", "namespace_id": "1001", "simple": { "limit": 8, "period": 60 } }
   ],
+  // Workers AI. On the free plan it stops at the daily limit and never charges.
+  "ai": { "binding": "AI" },
   "observability": { "enabled": true },
   "workers_dev": true,
   "preview_urls": false

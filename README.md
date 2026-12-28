@@ -20,21 +20,19 @@ The `index.html` file in the project folder is not the site. It sends visitors f
 
 ## AI chat
 
-Claude answers the questions that visitors type in the chat box. It reads the prices, the FAQ and the projects from `src/data`, so it needs no separate update. The buttons in the chat box use prepared answers, which cost nothing. If the AI does not answer, the chat box shows a prepared answer.
+An AI answers the questions that visitors type in the chat box. It reads the prices, the FAQ and the projects from `src/data`, so it needs no separate update. The buttons in the chat box use prepared answers and no AI.
 
-The chat needs an API key from the [Claude Console](https://platform.claude.com). To turn it on:
+The AI is Gemma 4, an open model from Google that runs on Cloudflare Workers AI. It needs no API key. Cloudflare gives 10,000 free units ("Neurons") a day, which is enough for about 300 typed questions. After that, the chat box shows prepared answers until the limit resets at 8:00 AM Philippine time.
 
-1. In the Claude Console, make a workspace for the site and give it a monthly spending limit.
-2. Create an API key in that workspace.
-3. Run `npx wrangler secret put ANTHROPIC_API_KEY` in the project folder, and paste the key when it asks. You need access to the Cloudflare account.
-
-To turn the AI off, run `npx wrangler secret delete ANTHROPIC_API_KEY`.
+Keep the Cloudflare account on the Workers Free plan. On the Workers Paid plan, Cloudflare charges for use above the free amount.
 
 `npm run dev` shows prepared answers only. To try the AI on your computer:
 
-1. Put `ANTHROPIC_API_KEY=your-key` in a file named `.env`. Git ignores this file.
+1. Run `npx wrangler login` and sign in to Cloudflare.
 2. Run `npm run build`.
-3. Run `npx wrangler dev`.
+3. Run `npx wrangler dev`. Your questions count toward the daily amount.
+
+To turn the AI off, remove the `ai` line from `wrangler.jsonc` and publish the site.
 
 ## Change the content
 
