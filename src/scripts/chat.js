@@ -14,8 +14,8 @@ var QUICK = [
 var REPLIES = {
   greeting: "Hi! How can we help you? Pick a question below or type your own.",
   services: "Two kinds of work:\n- Create: photo, video and multimedia editing\n- Build: small business websites and custom software",
-  build: "Yes! We build small business websites from {business-website}. We also make custom software, such as booking systems and internal tools. Its price depends on what you need, so describe your idea in the quote form and we will send you a price.",
-  price: "Starting prices:\n- Photo editing from {photo-editing} per photo\n- Video editing from {video-editing} per video\n- Multimedia from {multimedia-editing} per project\n- Small business website from {business-website}\n- Custom software: ask us for a quote\nSend the details with the quote form for an exact price.",
+  build: "Yes! We build small business websites. The price starts at {business-website}. We also make custom software, such as booking systems and internal tools. Its price depends on what you need, so describe your idea in the quote form and we will send you a price.",
+  price: "Starting prices:\n- Photo editing starts at {photo-editing} per photo\n- Video editing starts at {video-editing} per video\n- Multimedia starts at {multimedia-editing} per project\n- Small business website starts at {business-website}\n- Custom software: ask us for a quote\nSend the details with the quote form for an exact price.",
   time: "Photo and video edits take less than 24 hours, or sooner if it is urgent. Tell us your deadline in the form. Websites get a timeline we agree on before we start.",
   files: "Use the Get a quote form. Paste a link to your files from Google Drive, Dropbox or anywhere else.",
   payment: "We accept PayPal, GCash and bank transfer. We show you a preview first. If you like it, you pay, then we send the final files.",

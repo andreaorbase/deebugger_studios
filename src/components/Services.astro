@@ -17,7 +17,7 @@ const [create, build] = serviceGroups;
         <ul class="menu">
           {create.services.map((s) => (
             <li id={s.id}><a class="js-service" data-service={s.name} href="#send">
-              <svg class="icon" aria-hidden="true"><use href={`#${s.icon}`}/></svg><strong>{s.name}</strong><span class="price" data-php={s.pesos}>from <span class="amount">{pesos(s.pesos!)}</span> <small>{s.unit}</small></span>
+              <svg class="icon" aria-hidden="true"><use href={`#${s.icon}`}/></svg><strong>{s.name}</strong><span class="price" data-php={s.pesos}>starts at <span class="amount">{pesos(s.pesos!)}</span> <small>{s.unit}</small></span>
               <span class="what">{s.what}</span><span class="go">Get a quote</span></a></li>
           ))}
         </ul>
@@ -29,7 +29,7 @@ const [create, build] = serviceGroups;
             <div class="offer-top"><svg class="icon" aria-hidden="true"><use href={`#${s.icon}`}/></svg><strong>{s.name}</strong>
               {s.pesos === null
                 ? <span class="price">Ask for a quote</span>
-                : <span class="price" data-php={s.pesos}>from <span class="amount">{pesos(s.pesos)}</span></span>}
+                : <span class="price" data-php={s.pesos}>starts at <span class="amount">{pesos(s.pesos)}</span></span>}
             </div>
             <ul>
               {s.includes?.map((item) => <li>{item}</li>)}

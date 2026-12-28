@@ -46,6 +46,7 @@ One block can have these optional parts:
 | `pairs` | Before and after pictures. The card shows the first pair. |
 | `pictures` | Other pictures. If there is a video, the first one is its cover. |
 | `video` | A YouTube link, such as `{ youtube: "https://youtu.be/..." }`. Add `vertical: true` for Reels and Shorts. |
+| `searchText` | The text under the title in Google, up to 155 characters. |
 | `onHomePage` | Shows the project on the home page. It needs a pair, and the page has room for three. |
 | `review` | The name of the client in `src/data/reviews.ts`. |
 

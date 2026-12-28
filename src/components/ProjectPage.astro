@@ -3,11 +3,14 @@ import Layout from "../layouts/Layout.astro";
 import BeforeAfter from "./BeforeAfter.astro";
 import type { Project } from "../data/projects";
 import { reviews } from "../data/reviews";
-import { quoteLink, services } from "../data/services";
+import { pesos, quoteLink, services } from "../data/services";
 
 interface Props { project: Project }
 const { project: p } = Astro.props;
 const service = services.find((s) => s.id === p.service)!;
+const askText = service.pesos === null
+  ? "We work online with clients in the Philippines and worldwide."
+  : `Starts at ${pesos(service.pesos)} ${service.unit ?? ""}`.trim() + ", for clients in the Philippines and worldwide.";
 
 const review = reviews.find((r) => r.name === p.review);
 if (p.review && !review) throw new Error(`Project "${p.slug}": no review by "${p.review}"`);
@@ -16,12 +19,13 @@ const videoId = p.video?.youtube.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-
 if (p.video && !videoId) throw new Error(`Project "${p.slug}": "${p.video.youtube}" is not a YouTube video link`);
 // With a video, the first picture is only its cover on the card
 const pictures = p.video && !p.pairs?.length ? p.pictures?.slice(1) : p.pictures;
+// A very wide picture is too small in half of the page, so it goes across the page with the text below
+const isPanorama = !p.video && !p.pairs?.length && pictures?.every((image) => image.width / image.height >= 2.5);
 ---
-<Layout title={`${p.title} | Deebugger Studios`} description={`${service.name}: ${p.needed} ${p.did} ${p.result}`}>
+<Layout title={`${p.title} | Deebugger Studios`} description={p.searchText ?? `${service.name}: ${p.needed} ${p.did} ${p.result}`}>
   <section class="black">
     <div class="wrap projects-page">
-      <a href={`/projects/${service.id}/`}>All {service.name.toLowerCase()} projects</a>
-      <div class="project-detail">
+      <div class:list={["project-detail", { "is-panorama": isPanorama }]}>
         <div class="project-media">
           {videoId && (
             <iframe class:list={{ "is-vertical": p.video!.vertical }} src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0`} title={`Video: ${p.title}`} loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
@@ -29,23 +33,33 @@ const pictures = p.video && !p.pairs?.length ? p.pictures?.slice(1) : p.pictures
           {p.pairs?.map((pair) => <BeforeAfter {...pair} title={p.title} />)}
           {pictures?.map((image) => <img {...image} loading="lazy">)}
         </div>
-        <div>
-          <p class="project-service">{service.name}</p>
-          <h1>{p.title}</h1>
-          <h2>What the client needed</h2>
-          <p>{p.needed}</p>
-          <h2>What we did</h2>
-          <p>{p.did}</p>
-          <h2>The result</h2>
-          <p>{p.result}</p>
-          {p.link && <p class="project-link"><a href={p.link.url} target="_blank" rel="noopener">{p.link.text}</a></p>}
-          {review && (
-            <figure class="project-review">
-              <blockquote>{review.quote}</blockquote>
-              <figcaption>{review.name}</figcaption>
-            </figure>
-          )}
-          <a class="btn btn-lg js-quote" href={quoteLink(service.id, p.title)}>Get something like this</a>
+        <div class="project-text">
+          <div>
+            <nav class="project-path" aria-label="Breadcrumb"><a href="/projects/">Projects</a> <span aria-hidden="true">/</span> <a href={`/projects/${service.id}/`}>{service.name}</a></nav>
+            <h1>{p.title}</h1>
+          </div>
+          <div class="project-story">
+            <h2>What was needed</h2>
+            <p>{p.needed}</p>
+            <h2>What we did</h2>
+            <p>{p.did}</p>
+            <h2>The result</h2>
+            <p>{p.result}</p>
+            {p.link && <p class="project-link"><a href={p.link.url} target="_blank" rel="noopener">{p.link.text}</a></p>}
+            {review && (
+              <figure class="project-review">
+                <blockquote>{review.quote}</blockquote>
+                <figcaption>{review.name}</figcaption>
+              </figure>
+            )}
+          </div>
+          <div class="project-ask">
+            <div>
+              <h2>Want something like this?</h2>
+              <p>{askText}</p>
+            </div>
+            <a class="btn js-quote" href={quoteLink(service.id, p.title)}>Get a quote</a>
+          </div>
         </div>
       </div>
     </div>
