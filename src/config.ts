@@ -10,5 +10,5 @@ export const CONFIG = {
   discord: "", // e.g. "https://discord.gg/yourinvite"
   quoteUrl: "", // main "Get a quote" button. Empty = scroll to the form.
   pesosPerDollar: 64, // used by the Peso and USD switch above the prices. Update it now and then.
-  formEndpoint: "", // the Formspree form address
+  formEndpoint: "https://formspree.io/f/mpprbzye", // the Formspree form address
 };
