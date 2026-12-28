@@ -14,12 +14,10 @@ const price = service.pesos === null ? "Ask for a quote" : `From ${pesos(service
   <section class="black">
     <div class="wrap projects-page">
       <h1>{service.name}</h1>
+      <p class="sub">{service.what}.</p>
       <ServiceNav current={service.id} />
       <div class="service-intro">
-        <div>
-          <strong>{price}</strong>
-          <p class="sub">{service.what}.</p>
-        </div>
+        <strong>{price}</strong>
         {items.length > 0 && <a class="btn js-quote" href={quoteLink(service.id)}>Get a quote</a>}
       </div>
       {items.length > 0 ? <ProjectGrid items={items} /> : (

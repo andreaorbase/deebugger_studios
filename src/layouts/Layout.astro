@@ -34,6 +34,8 @@ const address = new URL(Astro.url.pathname, SITE_URL).href;
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Yellow rubber duck in an editing window, with the Deebugger Studios name and tagline">
   <meta name="twitter:card" content="summary_large_image">
+  {/* Here and not in global.css, because the browser needs it before the page first shows */}
+  <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <link rel="icon" href="/assets/favicon.png" type="image/png">
   <link rel="preload" href="/fonts/fredoka-one.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>

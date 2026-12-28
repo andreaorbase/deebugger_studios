@@ -119,7 +119,15 @@ h3 { font-size: 20px; font-weight: 700; line-height: 1.3; }
 #projects figcaption { margin-top: 12px; font-weight: 500; }
 .see-all { margin-top: 44px; text-align: center; }
 
+/* Pages fade into each other, and the header stays still. Layout.astro turns this on. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .18s; }
+  .site-header { view-transition-name: site-header; }
+}
+
 /* Projects pages */
+/* The text above the service buttons keeps one height, so the buttons do not jump between pages */
+.projects-page > .sub { max-width: none; }
 .projects-page { padding-top: clamp(36px, 5vw, 64px); min-height: 70vh; }
 .service-nav { display: flex; flex-wrap: wrap; gap: 14px 32px; margin-top: 32px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
 .service-nav div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -143,8 +151,8 @@ h3 { font-size: 20px; font-weight: 700; line-height: 1.3; }
 .project-service { color: var(--soft); }
 .project-info .project-service, .project-view { font-size: 16px; }
 .project-view { font-weight: 500; text-decoration: underline; }
-.service-intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 40px; margin-top: 36px; }
-.service-intro .sub { margin-top: 6px; }
+.service-intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 40px; margin-top: 28px; }
+.service-intro strong { font-size: 19px; }
 .no-projects { display: flex; flex-wrap: wrap; align-items: center; gap: 28px 40px; margin-top: 56px; }
 .no-projects p { max-width: 460px; font-size: 20px; }
 .no-projects .btn { margin-top: 22px; }
@@ -427,6 +435,8 @@ h3 { font-size: 20px; font-weight: 700; line-height: 1.3; }
   .project-shot .ba-tag { top: 8px; left: 8px; padding: 2px 7px; font-size: 13px; }
   .project-shot .ba-tag-after { left: auto; right: 8px; }
   .service-nav { gap: 16px; }
+  .projects-page > .sub { min-height: 3.2em; }
+  .projects-page > h1 { font-size: clamp(22px, 7.3vw, 42px); }
   .service-nav div, .service-group { width: 100%; }
   .tools li { width: 25%; }
 }

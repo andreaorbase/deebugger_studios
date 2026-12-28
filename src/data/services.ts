@@ -50,7 +50,7 @@ export const services: Service[] = [
     group: "Build",
     icon: "i-browser",
     pesos: 2500,
-    what: "Websites for your menu, products or portfolio, made for phones and computers",
+    what: "Websites for your menu, products or portfolio",
     includes: [
       "Up to 5 pages, made for phones and computers",
       "Your menu, products or portfolio",
@@ -64,7 +64,7 @@ export const services: Service[] = [
     group: "Build",
     icon: "i-terminal",
     pesos: null,
-    what: "Booking systems, internal tools and other software made for your business",
+    what: "Booking systems, internal tools and other business software",
     includes: ["Booking systems and internal tools", "Made for the way your business works"],
   },
 ];
