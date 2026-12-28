@@ -188,7 +188,7 @@
   if ("ResizeObserver" in window) new ResizeObserver(function () { if (resize() && ready && !raf) update(); }).observe(canvas);
 
   Promise.all(names.map(function (n) {
-    return new Promise(function (ok, no) { var i = new Image(); i.onload = ok; i.onerror = no; i.src = "assets/hero/" + n + ".webp"; img[n] = i; });
+    return new Promise(function (ok, no) { var i = new Image(); i.onload = ok; i.onerror = no; i.src = "/assets/hero/" + n + ".webp"; img[n] = i; });
   }).concat(document.fonts.load("700 66px 'JetBrains Mono'").catch(function () {}))).then(function () {
     ready = true; resize(); update(); button.classList.add("is-ready");
   }).catch(function () {}); // if a file is missing, the still duck stays

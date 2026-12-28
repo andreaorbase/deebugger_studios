@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "deebugger-studios",
+  "compatibility_date": "2026-12-01",
+  // The site is static, so Cloudflare serves the build folder without server code
+  "assets": { "directory": "./dist" },
+  "workers_dev": true,
+  "preview_urls": false
+}
