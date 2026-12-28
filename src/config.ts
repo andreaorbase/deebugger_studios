@@ -1,5 +1,5 @@
 // The public address of the site. Change it here when the site moves or gets its own domain.
-export const SITE_URL = "https://andreaorbase.github.io/deebugger_studios/";
+export const SITE_URL = "https://deebugger-studios.ausdotsn50.workers.dev/";
 
 // Fill these in when the real accounts are ready.
 // Leave a value empty ("") to keep the placeholder behaviour.
