@@ -1,0 +1,36 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ServiceNav from "./ServiceNav.astro";
+import ProjectGrid from "./ProjectGrid.astro";
+import { projectsFor } from "../data/projects";
+import { pesos, quoteLink, type Service } from "../data/services";
+
+interface Props { service: Service }
+const { service } = Astro.props;
+const items = projectsFor(service.id);
+const price = service.pesos === null ? "Ask for a quote" : `From ${pesos(service.pesos)} ${service.unit ?? ""}`.trim();
+---
+<Layout title={`${service.name} | Deebugger Studios`} description={`${service.name} by Deebugger Studios: ${service.what}. ${price}.`} hideFromSearch={items.length === 0}>
+  <section class="black">
+    <div class="wrap projects-page">
+      <h1>{service.name}</h1>
+      <ServiceNav current={service.id} />
+      <div class="service-intro">
+        <div>
+          <strong>{price}</strong>
+          <p class="sub">{service.what}.</p>
+        </div>
+        {items.length > 0 && <a class="btn js-quote" href={quoteLink(service.id)}>Get a quote</a>}
+      </div>
+      {items.length > 0 ? <ProjectGrid items={items} /> : (
+        <div class="no-projects">
+          <img src="/assets/duck.webp" alt="" width="190" height="175">
+          <div>
+            <p>We are still picking projects to show here. Tell us what you need and we will send you a price.</p>
+            <a class="btn btn-lg js-quote" href={quoteLink(service.id)}>Get a quote</a>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+</Layout>

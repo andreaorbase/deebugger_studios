@@ -1,19 +1,34 @@
 ---
 import "../styles/global.css";
 import { SITE_URL } from "../config";
+import Icons from "../components/Icons.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Chat from "../components/Chat.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  shareTitle?: string; // for link previews, if they need other words
+  shareDescription?: string;
+  hideFromSearch?: boolean;
+}
+const { title, description, shareTitle = title, shareDescription = description, hideFromSearch } = Astro.props;
+const address = new URL(Astro.url.pathname, SITE_URL).href;
 ---
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Deebugger Studios: we edit photos and videos and build small business websites.">
-  <title>Deebugger Studios | Photo, Video and Websites</title>
+  <meta name="description" content={description}>
+  <title>{title}</title>
+  {hideFromSearch ? <meta name="robots" content="noindex"> : <link rel="canonical" href={address}>}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Deebugger Studios">
-  <meta property="og:title" content="We make your work look its best.">
-  <meta property="og:description" content="Photo and video editing, and websites for small businesses.">
-  <meta property="og:url" content={SITE_URL}>
+  <meta property="og:title" content={shareTitle}>
+  <meta property="og:description" content={shareDescription}>
+  <meta property="og:url" content={address}>
   <meta property="og:image" content={new URL("assets/link-preview.jpg", SITE_URL).href}>
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -24,6 +39,16 @@ import { SITE_URL } from "../config";
   <link rel="preload" href="/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
-  <slot />
+  <Icons />
+  <Header />
+  <main id="top">
+    <slot />
+  </main>
+  <Footer />
+  <Chat />
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  <script>
+    import "../scripts/main.js";
+  </script>
 </body>
 </html>

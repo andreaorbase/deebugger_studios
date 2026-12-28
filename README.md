@@ -23,10 +23,30 @@ The `index.html` file in the project folder is not the site. It sends visitors f
 | To change | Edit |
 |---|---|
 | Reviews and payment proof | `src/data/reviews.ts` |
-| Work samples | `src/data/work.ts`, with pictures in `public/assets/work` |
+| Projects | `src/data/projects.ts`, with pictures in `public/assets/projects` |
 | Services and prices | `src/data/services.ts` |
 | Site address, message links, dollar rate, form address | `src/config.ts` |
 | Chat answers | `src/scripts/chat.js` |
 | Other text on the page | the matching file in `src/components` |
+
+### Add a project
+
+1. Make sure that the client agreed to show the work. Hide faces and names unless the client agreed to show them.
+2. Put the pictures in `public/assets/projects`. Tall pictures are 640 x 720 and wide pictures are 960 x 600.
+3. If the project has a video, upload it to YouTube as "Unlisted". "Private" videos do not play on the site.
+4. In `src/data/projects.ts`, copy a block to the top of the list and change its text.
+5. Run `npm run build`. It stops with a message if the service, the review name or the video link is wrong.
+
+The build creates the project page and updates the lists. A service with no projects shows a message with a quote button, and Google does not list its page.
+
+One block can have these optional parts:
+
+| Part | Use |
+|---|---|
+| `pairs` | Before and after pictures. The card shows the first pair. |
+| `pictures` | Other pictures. If there is a video, the first one is its cover. |
+| `video` | A YouTube link, such as `{ youtube: "https://youtu.be/..." }`. Add `vertical: true` for Reels and Shorts. |
+| `onHomePage` | Shows the project on the home page. It needs a pair, and the page has room for three. |
+| `review` | The name of the client in `src/data/reviews.ts`. |
 
 This repository is public. Do not put passwords, API keys or private client details in it.

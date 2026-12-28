@@ -1,13 +1,25 @@
+---
+// On phones the links move into the menu, and the quote button moves to a bar at the bottom of the screen
+const links = [
+  { text: "Projects", href: "/projects/" },
+  { text: "Reviews", href: "/#reviews" },
+  { text: "Prices", href: "/#services" },
+  { text: "About", href: "/#about" },
+];
+---
 <header class="site-header black">
-  <a class="brand" href="#top" aria-label="Deebugger Studios home">
+  <a class="brand" href="/#top" aria-label="Deebugger Studios home">
     <img src="/assets/duck-small.webp" alt="" width="38" height="35">
     <span>Deebugger Studios</span>
   </a>
   <nav class="nav" aria-label="Main">
-    <a href="#work">Work</a>
-    <a href="#reviews">Reviews</a>
-    <a href="#services">Prices</a>
-    <a href="#about">About</a>
+    {links.map((link) => <a href={link.href}>{link.text}</a>)}
   </nav>
-  <a class="btn btn-sm js-quote" href="#send">Get a quote</a>
+  <a class="btn btn-sm js-quote" href="/#send">Get a quote</a>
+  <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="phone-menu"><i></i><i></i><i></i></button>
+  <nav class="phone-menu black" id="phone-menu" aria-label="Phone menu" hidden>
+    {links.map((link) => <a href={link.href}>{link.text}</a>)}
+    <a class="btn js-quote" href="/#send">Get a quote</a>
+  </nav>
 </header>
+<div class="quote-bar black" id="quote-bar"><a class="btn js-quote" href="/#send">Get a quote</a></div>

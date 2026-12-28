@@ -1,0 +1,17 @@
+---
+// One page for each service and one for each project. Both kinds share the /projects/ address.
+import ServicePage from "../../components/ServicePage.astro";
+import ProjectPage from "../../components/ProjectPage.astro";
+import { projects, type Project } from "../../data/projects";
+import { services, type Service } from "../../data/services";
+
+export function getStaticPaths() {
+  return [
+    ...services.map((service) => ({ params: { slug: service.id }, props: { service } })),
+    ...projects.map((project) => ({ params: { slug: project.slug }, props: { project } })),
+  ];
+}
+const { service, project } = Astro.props as { service?: Service; project?: Project };
+---
+{service && <ServicePage service={service} />}
+{project && <ProjectPage project={project} />}

@@ -1,8 +1,8 @@
 ---
 // Each service has its own link for Reddit posts, such as /#video-editing
-import { editing, website } from "../data/services";
+import { pesos, serviceGroups } from "../data/services";
 
-const pesos = (n: number) => "₱" + n.toLocaleString("en-US");
+const [create, build] = serviceGroups;
 ---
 <section class="white torn" id="services">
   <div class="wrap">
@@ -15,22 +15,28 @@ const pesos = (n: number) => "₱" + n.toLocaleString("en-US");
       <div>
         <h3 class="menu-title">Create</h3>
         <ul class="menu">
-          {editing.map((s) => (
+          {create.services.map((s) => (
             <li id={s.id}><a class="js-service" data-service={s.name} href="#send">
-              <svg class="icon" aria-hidden="true"><use href={`#${s.icon}`}/></svg><strong>{s.name}</strong><span class="price" data-php={s.pesos}>from <span class="amount">{pesos(s.pesos)}</span> <small>{s.unit}</small></span>
+              <svg class="icon" aria-hidden="true"><use href={`#${s.icon}`}/></svg><strong>{s.name}</strong><span class="price" data-php={s.pesos}>from <span class="amount">{pesos(s.pesos!)}</span> <small>{s.unit}</small></span>
               <span class="what">{s.what}</span><span class="go">Get a quote</span></a></li>
           ))}
         </ul>
       </div>
       <div>
         <h3 class="menu-title">Build <span class="booking">Now booking</span></h3>
-        <div class="offer" id={website.id}>
-          <div class="offer-top"><svg class="icon" aria-hidden="true"><use href={`#${website.icon}`}/></svg><strong>{website.name}</strong><span class="price" data-php={website.pesos}>from <span class="amount">{pesos(website.pesos)}</span></span></div>
-          <ul>
-            {website.includes.map((item) => <li>{item}</li>)}
-          </ul>
-          <a class="btn js-service" data-service={website.name} href="#send">Get a website quote</a>
-        </div>
+        {build.services.map((s) => (
+          <div class="offer" id={s.id}>
+            <div class="offer-top"><svg class="icon" aria-hidden="true"><use href={`#${s.icon}`}/></svg><strong>{s.name}</strong>
+              {s.pesos === null
+                ? <span class="price">Ask for a quote</span>
+                : <span class="price" data-php={s.pesos}>from <span class="amount">{pesos(s.pesos)}</span></span>}
+            </div>
+            <ul>
+              {s.includes?.map((item) => <li>{item}</li>)}
+            </ul>
+            <a class="btn js-service" data-service={s.name} href="#send">Get a {s.pesos === null ? "software" : "website"} quote</a>
+          </div>
+        ))}
       </div>
     </div>
   </div>

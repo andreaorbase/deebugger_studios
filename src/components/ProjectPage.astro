@@ -1,0 +1,53 @@
+---
+import Layout from "../layouts/Layout.astro";
+import BeforeAfter from "./BeforeAfter.astro";
+import type { Project } from "../data/projects";
+import { reviews } from "../data/reviews";
+import { quoteLink, services } from "../data/services";
+
+interface Props { project: Project }
+const { project: p } = Astro.props;
+const service = services.find((s) => s.id === p.service)!;
+
+const review = reviews.find((r) => r.name === p.review);
+if (p.review && !review) throw new Error(`Project "${p.slug}": no review by "${p.review}"`);
+
+const videoId = p.video?.youtube.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)?.[1];
+if (p.video && !videoId) throw new Error(`Project "${p.slug}": "${p.video.youtube}" is not a YouTube video link`);
+// With a video, the first picture is only its cover on the card
+const pictures = p.video && !p.pairs?.length ? p.pictures?.slice(1) : p.pictures;
+---
+<Layout title={`${p.title} | Deebugger Studios`} description={`${service.name}: ${p.needed} ${p.did} ${p.result}`}>
+  <section class="black">
+    <div class="wrap projects-page">
+      <a href={`/projects/${service.id}/`}>All {service.name.toLowerCase()} projects</a>
+      <div class="project-detail">
+        <div class="project-media">
+          {videoId && (
+            <iframe class:list={{ "is-vertical": p.video!.vertical }} src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0`} title={`Video: ${p.title}`} loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          )}
+          {p.pairs?.map((pair) => <BeforeAfter {...pair} title={p.title} />)}
+          {pictures?.map((image) => <img {...image} loading="lazy">)}
+        </div>
+        <div>
+          <p class="project-service">{service.name}</p>
+          <h1>{p.title}</h1>
+          <h2>What the client needed</h2>
+          <p>{p.needed}</p>
+          <h2>What we did</h2>
+          <p>{p.did}</p>
+          <h2>The result</h2>
+          <p>{p.result}</p>
+          {p.link && <p class="project-link"><a href={p.link.url} target="_blank" rel="noopener">{p.link.text}</a></p>}
+          {review && (
+            <figure class="project-review">
+              <blockquote>{review.quote}</blockquote>
+              <figcaption>{review.name}</figcaption>
+            </figure>
+          )}
+          <a class="btn btn-lg js-quote" href={quoteLink(service.id, p.title)}>Get something like this</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
